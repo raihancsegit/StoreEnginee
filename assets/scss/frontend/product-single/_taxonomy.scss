@@ -1,0 +1,41 @@
+.storeengine-entry_taxonomy{
+	.storeengine-single-product-categories,
+	.storeengine-single-product-tags {
+		display: flex;
+		align-items: center;
+		margin-bottom: 5px;
+		&__label {
+			font-size: 14px;
+			font-weight: 400;
+			line-height: 19.6px;
+			color: #515A62;
+		}
+		&__items {
+			a {
+				font-size: 14px;
+				font-weight: 600;
+				line-height: 20px;
+				color: #515A62;
+				text-decoration: none;
+				margin-left: 5px;
+			}
+		}
+	}
+	.storeengine-single-product-tags {
+		margin-bottom: 20px;
+	}
+
+}
+.storeengine-cart_sidebar-wrapper .storeengine-accordion-drawer__trigger:checked ~ .storeengine-accordion-drawer__content-wrapper {
+	padding: 0 20px 20px 0;
+}
+
+@media screen and (max-width: 768px) {
+	.storeengine-entry_taxonomy{
+		flex-direction: column;
+		.storeengine-single_categories , .storeengine-single_tag{
+			width:  100%;
+			margin: 10px 5px;
+		}
+	}
+}

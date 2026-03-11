@@ -1,0 +1,67 @@
+.storeengine-abn-carts-checkout {
+
+    &__list {
+        margin-top: 16px;
+    }
+
+    &__item {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    &__image {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+    }
+
+    &__info {
+        flex: 1;
+        margin-left: 12px;
+    }
+
+    &__title {
+        font-weight: 600;
+        font-size: 15px;
+        margin-bottom: 2px;
+    }
+
+    &__variant,
+    &__sku,
+    &__quantity {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.4;
+    }
+
+    &__price {
+        text-align: right;
+
+        &--regular {
+            text-decoration: line-through;
+            margin-right: 6px;
+            color: #999;
+        }
+
+        &--sale {
+            font-weight: 600;
+            color: #333;
+        }
+    }
+
+    &__subtotal,
+    &__total {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        font-size: 15px;
+    }
+
+    &__total {
+        font-weight: 600;
+        border-top: 1px solid #eee;
+    }
+}

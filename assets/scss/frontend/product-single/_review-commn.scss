@@ -1,0 +1,135 @@
+// review
+.storeengine-single-product__content-item {
+	h2{
+		font-size: 20px;
+		font-weight: 400;
+		line-height: 28px;
+		padding-bottom: 20px;
+	}
+	&--feedback {
+		margin-bottom: 60px;
+		margin-top: 10px;
+		.feedback-title {
+			font-family: var(--storeengine-primary-font);
+			font-weight: bold;
+			font-size: 24px;
+			line-height: 60px;
+			color: var(--storeengine-text-color);
+			margin-bottom: 20px;
+		}
+
+		.storeengine-product-feedback-ratings {
+			background: #ffffff;
+			box-sizing: border-box;
+			border-radius: 4px;
+			padding: 30px 10px 30px 10px;
+			border: none;
+			border-top: 1px solid var(--storeengine-border-color);
+			border-bottom: 1px solid var(--storeengine-border-color);
+			.storeengine-avg-rating {
+				font-family: var(--storeengine-primary-font);
+				font-weight: bold;
+				font-size: 48px;
+				line-height: 30px;
+				color: var(--storeengine-text-color);
+				margin-bottom: 24px;
+			}
+			.storeengine-avg-review{
+				margin-bottom: 24px;
+			}
+
+			.storeengine-avg-rating-html {
+				margin-bottom: 23px;
+				.storeengine-icon {
+					margin-right: 4px;
+					&::before {
+						color: #FF991F;
+					}
+				}
+			}
+
+			.storeengine-avg-rating-total {
+				font-family: var(--storeengine-primary-font);
+				font-weight: normal;
+				font-size: 16px;
+				line-height: 19px;
+				color: var(--storeengine-gray-color);
+			}
+
+			p {
+				margin: 0;
+			}
+
+			.storeengine-ratings-list-item {
+				display: flex;
+				flex-direction: row;
+				justify-content: end;
+				align-items: center;
+				margin-bottom: 20px;
+				font-family: var(--storeengine-primary-font);
+				font-weight: normal;
+				font-size: 14px;
+				line-height: 17px;
+				color: var(--storeengine-gray-color);
+				.storeengine-ratings-list-item-col {
+					margin: 0 4px;
+					font-family: var(--storeengine-primary-font);
+					font-size: 14px;
+					font-weight: 400;
+				}
+
+				.storeengine-icon {
+					color: #FF991F;
+				}
+
+				.storeengine-ratings-list-item-fill {
+					background: #e7e7e7;
+					border-radius: 3px;
+					width: 300px;
+					height: 6px;
+					margin: 0 19px 0 0px;
+					&-bar {
+						background: #FF991F;
+						border-radius: 3px 0px 0px 3px;
+						width: 267px;
+						height: 6px;
+					}
+				}
+
+				.storeengine-ratings-list-item-label {
+					width: 70px;
+					font-family: var(--storeengine-primary-font);
+					font-size: 14px;
+					font-weight: 400;
+					span {
+						color: var(--storeengine-gray-color);
+						margin-left: 15px;
+					}
+				}
+			}
+			.storeengine-review , .storeengine-review-count{
+				border-right: 1px solid var(--storeengine-border-color)
+			}
+			.storeengine-review {
+				text-align: left;
+			}
+			.storeengine-review-count{
+				text-align: center;
+			}
+		}
+	}
+
+	&--reviews {
+		.storeengine-review-form {
+			.comment-respond {
+				form.comment-form {
+					.submit {
+						height: 50px;
+						border-radius: 4px !important;
+						line-height: 0;
+					}
+				}
+			}
+		}
+	}
+}

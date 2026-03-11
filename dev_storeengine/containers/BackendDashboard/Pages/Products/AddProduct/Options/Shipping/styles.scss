@@ -1,0 +1,73 @@
+.storeengine-digital-downloadable-products {
+    &__title {
+        color: var(--storeengine-subtitle-color);
+        margin-bottom: 10px;
+    }
+    .storeengine-digital-downloadable-product-items {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        .storeengine-digital-downloadable-product-item {
+            padding: 8px 12px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--storeengine-border-color);
+            border-radius: 4px;
+            gap: 10px;
+            position: relative;
+            .storeengine-upload-download-file {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .storeengine-btn {
+                &--remove {
+                    padding: 4px;
+                    border: 1px solid var(--storeengine-border-color);
+                    border-radius: 50%;
+					--bg-color: #fff;
+                    background: #fff;
+                    position: absolute;
+                    top: -15px;
+                    right: -15px;
+                    .storeengine-icon {
+                        &::before {
+                            color: #0F0E16;
+                        }
+                    }
+                }
+                &:hover {
+                    .storeengine-btn--remove {
+                        border-color: var(--storeengine-warnig-color);
+                        .storeengine-icon {
+                            &::before {
+                                color: var(--storeengine-warnig-color);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+.product-checkbox-reverse-auto-fill {
+    padding: 8px 16px;
+}
+.storeengine-checkbox--product-enable-license-creation {
+    margin-bottom: 16px;
+}
+.storeengine-digital-downloadable-product__download-type {
+    padding: 0 16px 0 16px;
+}
+.storeengine-digital-downloadable-product__download-type-radio {
+    display: flex;
+    gap: 20px;
+    margin-top: 12px;
+    .storeengine-field-disabled {
+        pointer-events: none;
+        color: var(--storeengine-placeholder-color);
+    }
+}
+.product-enable-license-creation {
+    margin-top: 4px;
+}

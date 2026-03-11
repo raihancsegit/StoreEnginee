@@ -1,0 +1,25 @@
+.storeengine-password {
+    margin-bottom: 24px;
+    width: 100%;
+
+	&-wrapper{
+		position: relative;
+		input {
+			padding-right: 55px;
+		}
+
+		.storeengine-btn--password-toggle {
+			position: absolute;
+			top: 52%;
+			transform: translateY(-50%);
+			right: 0;
+			cursor: pointer;
+		}
+	}
+
+	.storeengine-column-items {
+		.error {
+			right: 45px;
+		}
+	}
+}

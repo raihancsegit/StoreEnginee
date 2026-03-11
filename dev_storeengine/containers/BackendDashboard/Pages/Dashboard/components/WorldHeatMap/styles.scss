@@ -1,0 +1,18 @@
+.storeengine-dashboard-map {
+	background: #fff;
+	border-radius: 4px;
+	flex: 1 1 0;
+	min-width: 0;
+	box-shadow: 0 1.5px 3px rgba(16, 24, 40, 0.11),
+	0 1.5px 0 rgba(16, 24, 40, 0.05);
+	margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+  .storeengine-dashboard-map__map-wrapper {
+    flex-direction: column;
+  }
+  .storeengine-map-chart__wrapper {
+	width: 100% !important;
+  }
+}

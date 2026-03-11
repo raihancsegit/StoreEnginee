@@ -1,0 +1,80 @@
+.storeengine-order-notes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    // padding: 0 16px;
+	&--item {
+	width: 100%;
+	}
+	&--item:not(:last-child) {
+		margin-bottom: .5em;
+	}
+	.note-content {
+		// @TODO remove all those `!important` once this becomes common component for both order and subscription.
+		--storeengine-order-note-content-bg: var(--storeengine-placeholder-color);
+        border-radius: 4px;
+        //width: 100%;
+        padding: 10px 16px;
+        background: var(--storeengine-order-note-content-bg) !important;
+        color: #fff;
+		position: relative;
+		z-index: 1;
+		&.customer_note {
+			--storeengine-order-note-content-bg: var(--storeengine-primary-color);
+		}
+		a {
+			text-decoration: underline;
+			color: #fff;
+		}
+		&::after {
+			content: "";
+			width: 37px;
+			height: 23px;
+			display: block;
+			background: var(--storeengine-order-note-content-bg) !important;
+			position: absolute;
+			bottom: -6px;
+			border-bottom: 1px solid var(--storeengine-order-note-content-bg) !important;
+			border-left: 1px solid var(--storeengine-order-note-content-bg) !important;
+			transform: rotate(-30deg);
+			z-index: -1;
+		}
+    }
+	.note-footer {
+		display: flex;
+		align-items: center;
+		gap: 5px !important;
+	}
+	.note-date,
+	.note-by {
+		font-size: 0.875em;
+		color: var(--storeengine-subtitle-color);
+		font-weight: 400;
+	}
+	.note-date {
+		border-bottom: 1px dotted var(--storeengine-subtitle-color);
+	}
+
+	.storeengine-btn {
+		&--delete-note {
+			padding: 4px;
+			.storeengine-icon {
+				&::before {
+					font-size: 16px;
+				}
+			}
+			&:hover {
+				.storeengine-icon {
+					&::before {
+						color: red;
+					}
+				}
+			}
+		}
+		&--add-notes {
+			min-width: 100px;
+			max-height: 38px;
+		}
+	}
+}

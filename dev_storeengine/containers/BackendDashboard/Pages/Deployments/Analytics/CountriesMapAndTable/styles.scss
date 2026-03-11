@@ -1,0 +1,15 @@
+.storeengine-analytics-countries {
+    background-color: #FFF;
+
+	.google-visualization-tooltip {
+		width: max-content !important;
+		max-width: max-content !important;
+		height: auto !important;
+	}
+}
+
+@media (max-width: 767px) {
+  .storeengine-analytics-countries__map-wrapper {
+	flex-direction: column;
+  }
+}

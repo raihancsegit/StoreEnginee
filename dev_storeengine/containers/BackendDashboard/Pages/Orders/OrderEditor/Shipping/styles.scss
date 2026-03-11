@@ -1,0 +1,22 @@
+.storeengine-content-section {
+    &__shipping {
+        .storeengine-btn {
+            &--add-shipping-address {
+                border: none;
+                padding: 0;
+				--text-color: var(--storeengine-primary-color);
+                color: var(--storeengine-primary-color);
+            }
+        }
+    }
+}
+
+.storeengine-react-modal {
+    &--order-billing-address {
+        .storeengine-react-modal__content {
+            .storeengine-react-modal__footer {
+                margin: 0;
+            }
+        }
+    }
+}

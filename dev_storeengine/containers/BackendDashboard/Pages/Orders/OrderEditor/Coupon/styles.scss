@@ -1,0 +1,28 @@
+.storeengine-order-create-coupon {
+    width: 100%;
+    .storeengine-flex {
+        .storeengine-title {
+            border: 1px solid var(--storeengine-border-color);
+            padding: 10px;
+            border-radius: 4px;
+        }
+    }
+    .storeengine-btn {
+        &--add-coupon-code {
+            border: none;
+            padding: 0;
+			--text-color: var(--storeengine-primary-color);
+            color: var(--storeengine-primary-color);
+        }
+    }
+}
+
+.storeengine-react-modal--order-coupon {
+    .storeengine-react-modal__content {
+        .storeengine-btn {
+            &--add-coupon {
+                margin-bottom: 24px;
+            }
+        }
+    }
+}

@@ -1,0 +1,16 @@
+.kzui-table--abandoned-cart {
+  .kzui-table__container {
+    .kzui-table--has-slider {
+      .kzui-table__head,
+      .kzui-table__body {
+        .kzui-table__head-row,
+        .kzui-table__body-row {
+          .kzui-table__header-row-cell:first-child,
+          .kzui-table__row-cell:first-child {
+            min-width: 230px;
+          }
+        }
+      }
+    }
+  }
+}

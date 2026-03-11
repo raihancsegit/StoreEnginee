@@ -1,0 +1,206 @@
+// Tools and Settings tab
+:root {
+    --tab-select: 352px;
+    --tab-container: 1250px;
+    --tab-gap: 20px;
+}
+
+.storeengine-tab-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: var(--tab-select);
+    background: #FFF;
+    padding: 12px;
+    box-shadow: 0px 0.5px 2px 0px rgba(16, 24, 40, 0.15);
+    border-radius: 4px;
+    transition: all ease 0.5s;
+    white-space: nowrap;
+    &__item {
+        position: relative;
+        .storeengine-tab-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            border-radius: 4px;
+            background: transparent;
+            padding: 12px;
+            line-height: 20px;
+            color: var(--storeengine-text-color);
+            width: calc(100% - 24px);
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+            &:hover, &--is-active {
+                color: #fff;
+                background: var(--storeengine-primary-color);
+
+            .storeengine-tab-item--title,
+            .storeengine-tab-item--sub-title {
+                color: #fff;
+             }
+            }
+            &--title {
+                color: var(--storeengine-text-color);
+                margin: 0;
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 140%;
+            }
+            &--sub-title {
+                margin: 0;
+                font-size: 12px;
+                font-weight: 400;
+                line-height: 140%;
+                color: var(--storeengine-subtitle-color);
+            }
+        }
+
+        .storeengine-icon--arrow-down {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            transition: all ease 0.5s;
+            pointer-events: none;
+            &::before {
+                color: #0F0E16;
+                &:hover {
+                    color: #0F0E16;
+                }
+            }
+        }
+
+        .storeengine-arrow-right {
+            .storeengine-icon--arrow-down {
+                position: absolute;
+                right: 10px;
+                top: 10px;
+                transition: all ease 0.5s;
+                pointer-events: none;
+                &::before {
+                    color: #0F0E16;
+                    &:hover {
+                        color: #0F0E16;
+                    }
+                }
+            }
+        }
+
+        .storeengine-tab-icon-active {
+            rotate: 90deg;
+        }
+
+        a {
+            text-decoration: none;
+            .storeengine-btn--label {
+                display: flex;
+                padding: 0;
+            }
+
+            .storeengine-icon {
+                margin-right: 8px;
+            }
+
+            &:focus {
+                box-shadow: none;
+            }
+        }
+
+        .storeengine-icon {
+            &::before {
+                font-size: 20px;
+            }
+        }
+    }
+
+    &__sub-items {
+        display: flex;
+        flex-direction: column;
+        padding-top: 16px;
+        .storeengine-sub-tab-item {
+            padding: 8px 8px 8px 40px;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 20px;
+            color: #0F0E16;
+            cursor: pointer;
+            position: relative;
+            &::before {
+                content: "";
+                position: absolute;
+                top: 18px;
+                left: 14px;
+                display: block;
+                width: 20px;
+                border: 1px solid #DEDEDE;
+            }
+
+            &:first-child {
+                &::after {
+                    content: "";
+                    position: absolute;
+                    top: -5px;
+                    left: 14px;
+                    display: block;
+                    height: 22px;
+                    width: 0;
+                    border: 1px solid #DEDEDE;
+                }
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: -17px;
+                left: 14px;
+                display: block;
+                height: 35px;
+                width: 0;
+                border: 1px solid #DEDEDE;
+            }
+
+            &:hover {
+                color: #008dff;
+            }
+
+            .storeengine-btn--label {
+                float: left;
+            }
+
+            &--is-active {
+                color: #008dff;
+            }
+        }
+    }
+}
+
+.storeengine-tab-panel-content {
+    flex: 1;
+    max-width: calc(var(--tab-container) - var(--tab-select) - var(--tab-gap));
+    min-width: calc(var(--tab-container) - var(--tab-select) - var(--tab-gap));
+    width: 100%;
+}
+
+@media (max-width: 1024px) {
+    .storeengine-tab-panel {
+        width: 30%;
+    }
+
+    .storeengine-tab-panel-content {
+        max-width: 70%;
+        min-width: 70%;
+    }
+}
+
+@media (max-width: 768px) {
+    .storeengine-tab-panel {
+        width: 30%;
+    }
+
+    .storeengine-tab-panel-content {
+        max-width: 70%;
+        min-width: 70%;
+    }
+}

@@ -1,0 +1,113 @@
+.storeengine-order-summary-shortcode {
+	h4 {
+		font-size: 24px;
+		font-weight: 500;
+		line-height: 33px;
+		margin: 10px 0;
+		color: var(--storeengine-text-color);
+	}
+
+	.storeengine-order-summary__item {
+		align-items: center;
+		justify-content: flex-start;
+		display: flex;
+		justify-content: start;
+		gap: 15px;
+		margin-bottom: 20px;
+		&:last-child{
+			margin-bottom: 0;
+		}
+		h6 {
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			margin: 0;
+			text-align: left;
+			width: 150px;
+		}
+
+		a {
+			font-size: 18px;
+			font-weight: 500;
+			color: var(--storeengine-text-color);
+			text-decoration: none;
+			display: block;
+			max-width: 134px;
+    		width: max-content;
+		}
+
+		.storeengine-order-item-entry-right {
+			justify-content: space-between;
+
+			.storeengine-order-item__the-sum {
+
+			}
+
+			.storeengine-cart-item-data {
+				font-size: 14px;
+				list-style: none;
+				padding: 0;
+				margin: 10px 0;
+			}
+			.storeengine-order-item__price {
+				display: flex;
+				column-gap: 10px;
+				flex-wrap: wrap;
+			}
+			.storeengine-order-item__price,
+			.storeengine-order-item-subtotal {
+				font-size: 16px;
+				font-weight: 500;
+				color: var(--storeengine-text-color);
+
+				.storeengine-order-item__price-sell {
+					display: flex;
+					gap: 10px;
+				}
+
+				.storeengine-order-item__price-regular {
+					color: #C3C6C9 !important;
+				}
+			}
+
+			.storeengine-order-item__qty {
+				font-size: 16px;
+				font-weight: 500;
+				color: #8E949A;
+
+				span {
+					color: var(--storeengine-text-color);
+				}
+			}
+
+			.storeengine-order-item__qty, .storeengine-order-item__the-sum, h6 {
+				margin-bottom: 5px;
+			}
+		}
+
+		.storeengine-order-item-entry-left {
+			max-width: 134px;
+			width: 134px;
+			position: relative;
+
+			img {
+				width: 100%;
+				object-fit: fill;
+			}
+
+			span {
+				position: absolute;
+				background: white;
+				width: 25px;
+				height: 25px;
+				border-radius: 50%;
+				right: -5px;
+				top: -8px;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				border: 1px solid hsla(0, 0%, 7%, .11);
+			}
+		}
+	}
+}

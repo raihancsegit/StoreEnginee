@@ -1,0 +1,16 @@
+body {
+    background: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+.storeengine-setup-screen-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1920px;
+    width: 100%;
+    &, *{
+        box-sizing: border-box;
+    }
+}

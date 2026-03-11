@@ -1,0 +1,40 @@
+.storeengine-form-group {
+
+    .form-info {
+        margin-bottom: 8px;
+    }
+
+    .form-body {
+        position: relative;
+
+        input {
+            border: 1px solid var(--storeengine-border-color);
+            border-radius: 4px;
+            padding: 10px 12px;
+            color: #101828;
+            height: 40px;
+            width: 100%;
+            text-align: center;
+        }
+
+        button {
+            position: absolute;
+            background-color: transparent;
+            border: 0;
+            font-size: 30px;
+            font-weight: 600;
+            top: -7px;
+            margin: 0;
+            padding: 4px 6px;
+            cursor: pointer;
+        }
+
+        .minus-btn {
+            left: 5px;
+        }
+
+        .plus-btn {
+            right: 5px;
+        }
+    }
+}

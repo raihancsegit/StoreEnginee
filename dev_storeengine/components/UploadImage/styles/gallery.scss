@@ -1,0 +1,148 @@
+.storeengine-gallery {
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	&__action {
+		width: 100%;
+		border: 1px dashed var(--storeengine-border-color);
+		background: var(--storeengine-border-color);
+		border-radius: 4px;
+		flex: 1 0 30%;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+
+		.storeengine-btn {
+			&--uploader {
+				width: 100%;
+				height: 100%;
+				min-height: 82px;
+				cursor: pointer;
+				position: relative;
+				margin-left: auto;
+				--bg-color: #fff;
+				background: #fff;
+				z-index: 99;
+				padding: 6px 12px;
+			}
+		}
+	}
+
+	&__image {
+		position: relative;
+		overflow: hidden;
+		user-select: none;
+
+		img {
+			width: 100%;
+			height: 100%;
+			border-radius: 4px;
+			object-fit: cover;
+			cursor: move;
+		}
+
+		&:hover::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(16, 24, 40, 0.15);
+			z-index: 1;
+			border-radius: 4px;
+		}
+
+		.storeengine-btn, .storeengine-icon--drag {
+			//display: none;
+			z-index: 9;
+		}
+
+		&:not(:hover) {
+			.storeengine-btn,
+			.storeengine-icon--drag {
+				display: none;
+			}
+		}
+
+		.storeengine-icon--drag {
+			position: absolute;
+			top: 4px;
+			left: 4px;
+			cursor: pointer;
+			z-index: 2;
+		}
+	}
+
+	&__feature-image {
+		position: relative;
+		cursor: move;
+
+		.storeengine-gallery__feature-label {
+			position: absolute;
+			top: 10px;
+			right: 10px;
+			background: var(--storeengine-primary-color);
+			color: #fff;
+			border-radius: 4px;
+			padding: 4px 6px;
+			z-index: 3;
+		}
+
+		img {
+			width: 100%;
+			height: 100%;
+			border-radius: 4px;
+			object-fit: cover;
+			cursor: move;
+		}
+
+
+		.storeengine-btn {
+			position: absolute;
+			bottom: 4px;
+			right: 4px;
+			z-index: 2;
+
+			&--delete {
+				padding: 4px;
+			}
+		}
+
+		.storeengine-icon--drag {
+			cursor: move;
+		}
+	}
+
+	&__all-image {
+		flex: 0 0 31%;
+		position: relative;
+		cursor: move;
+
+		img {
+			border-radius: 4px;
+			object-fit: cover;
+			cursor: move;
+		}
+
+		.storeengine-btn {
+			position: absolute;
+			top: 4px;
+			right: 4px;
+
+			&--delete {
+				padding: 4px;
+			}
+		}
+
+		.storeengine-icon--drag {
+			position: absolute;
+			top: 0;
+			left: 0;
+			cursor: move;
+		}
+	}
+}

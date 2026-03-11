@@ -1,0 +1,46 @@
+#default-comments {
+	.storeengine-clearfix{
+		p{
+			width: 100%;
+			input{
+				min-height: 40px;
+			}
+			input[type="text"], input[type="email"] , input[type="url"] ,textarea{
+				max-width: 100%;
+				width: 100%;
+				border: 1px solid  var(--storeengine-border-color);
+				margin-top: 15px;
+				padding: 15px;
+				&:focus{
+					outline: none;
+					border: 1px solid  var(--storeengine-border-color);
+				}
+			}
+		}
+		.comment-form-cookies-consent{
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+	}
+	.comment-respond {
+		margin-top: 20px;
+		padding-top: 20px;
+		background: #ffffff;
+		padding: 20px;
+		border-radius: 0px;
+	}
+
+	@media (max-width: 768px) {
+		.comment-respond {
+			padding: 15px;
+		}
+		.comment-form textarea {
+			min-height: 100px;
+		}
+
+		.comment-form .form-submit input[type="submit"] {
+			width: 100%;
+		}
+	}
+}

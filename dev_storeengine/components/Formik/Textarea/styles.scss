@@ -1,0 +1,17 @@
+.storeengine-textarea-wrap {
+	margin-bottom: 24px;
+	width: 100%;
+}
+.storeengine-textarea {
+    min-height: 100px;
+    border: 1px solid var(--storeengine-border-color);
+    width: 100%;
+    padding: 12px;
+    border-radius: 4px;
+    &:hover,
+	&:focus {
+        border: 1px solid var(--storeengine-primary-color);
+        box-shadow: none !important;
+        outline: none;
+    }
+}

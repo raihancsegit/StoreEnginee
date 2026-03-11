@@ -1,0 +1,23 @@
+.storeengine-react-modal--add-payment-method {
+    .storeengine-react-modal__content {
+        .storeengine-order-payment-radio-buttons {
+            // margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            &--label{
+                border: 1px solid var(--storeengine-border-color);
+                padding: 12px 16px;
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: center;
+                justify-content: space-between;
+                border-radius: 5px;
+            }
+        }
+        .storeengine-react-modal__footer {
+            border-top: 1px solid var(--storeengine-border-color);
+            margin: 24px 0 0 0;
+        }
+    }
+}

@@ -1,0 +1,361 @@
+/* global Stripe */
+import { __ } from '@wordpress/i18n';
+//import {renderErrorNotification} from '@Utils/helper';
+// import apiFetch from '@wordpress/api-fetch';
+// import {applyFilters} from '@wordpress/hooks';
+
+/**
+ * Handles generic connections to the server and Stripe.
+ */
+export default class StoreEngineStripeAPI {
+	/**
+	 * Prepares the API.
+	 *
+	 * @param {Object}   options Options for the initialization.
+	 * @param {Function} request A function to use for AJAX requests.
+	 */
+	constructor( options, request ) {
+		this.stripe = null;
+		this.options = options;
+		this.request = request;
+	}
+
+	/**
+	 * Construct WC AJAX endpoint URL.
+	 *
+	 * @param {string} endpoint Request endpoint URL.
+	 * @return {string} URL with interpolated endpoint.
+	 */
+	getAjaxUrl( endpoint ) {
+		return endpoint;
+	}
+
+	#getFriendlyErrorMessage( error ) {
+		// @TODO move these to makeRequest2 error handler.
+		// error is a jqXHR and statusText is one of "timeout", "error", "abort", and "parsererror".
+		switch ( error.statusText ) {
+			case 'timeout':
+				return __(
+					'A timeout occurred while connecting to the server. Please try again.',
+					'storeengine'
+				);
+			case 'abort':
+				return __(
+					'The connection to the server was aborted. Please try again.',
+					'storeengine'
+				);
+			case 'error':
+			default:
+				return __(
+					'An error occurred while connecting to the server. Please try again.',
+					'storeengine'
+				);
+		}
+	}
+
+	#handle_error_response( error ) {
+		if ( error.message ) {
+			throw error;
+		} else {
+			// Covers the case of error on the Ajax request.
+			throw new Error(
+				this.#getFriendlyErrorMessage( error.statusText )
+			);
+		}
+	}
+
+	/**
+	 * Generates a new instance of Stripe.
+	 *
+	 * @return {Object} The Stripe Object.
+	 */
+	getStripe() {
+		const { key, locale } = this.options;
+		if ( ! this.stripe ) {
+			this.stripe = this.createStripe( key, locale );
+		}
+		return this.stripe;
+	}
+
+	createStripe( key, locale, betas = [] ) {
+		const options = {
+			locale,
+			//apiVersion: this.options.apiVersion,
+		};
+
+		if ( betas.length ) {
+			options.betas = betas;
+		}
+
+		return new Stripe( key, options );
+	}
+
+	/**
+	 * Load Stripe for payment request button.
+	 *
+	 * @return {Promise} Promise with the Stripe object or an error.
+	 */
+	loadStripe() {
+		return new Promise( ( resolve ) => {
+			try {
+				resolve( this.getStripe() );
+			} catch ( error ) {
+				// In order to avoid showing console error publicly to users,
+				// we resolve instead of rejecting when there is an error.
+				resolve( { error } );
+			}
+		} );
+	}
+
+	/**
+	 * Creates a setup intent without confirming it.
+	 *
+	 * @param {string} paymentMethodType The type of payment method.
+	 *
+	 * @return {Promise} The final promise for the request to the server.
+	 */
+	initSetupIntent( paymentMethodType ) {
+		return this.request( 'init_setup_intent', {
+			payment_method_type: paymentMethodType,
+		} ).catch( this.#handle_error_response );
+	}
+
+	/**
+	 * Creates an intent based on a payment method.
+	 *
+	 * @param {number|null} orderId           The id of the order if creating the intent on Order Pay page.
+	 * @param {string|null} paymentMethodType The type of payment method.
+	 *
+	 * @return {Promise} The final promise for the request to the server.
+	 */
+	createPaymentIntent( orderId = null, paymentMethodType = null ) {
+		return this.request( 'create-payment-intent', {
+			stripe_order_id: orderId,
+			payment_method_type: paymentMethodType,
+		} ).catch( this.#handle_error_response );
+	}
+
+	/**
+	 * Creates and confirms a setup intent.
+	 *
+	 * @param {Object} paymentMethod  Payment method data.
+	 * @param {Object} additionalData Additional data to send with the request.
+	 *
+	 * @return {Promise} Promise containing the setup intent.
+	 */
+	setupIntent( paymentMethod, additionalData = {} ) {
+		const payload = {
+			...additionalData,
+			'payment-method': paymentMethod.id,
+			'payment-type': paymentMethod.type,
+		};
+
+		return this.request( 'create_and_confirm_setup_intent', payload )
+			.then( ( response ) => {
+				if ( response.status === 'succeeded' ) {
+					// No need for further authentication.
+					return response;
+				}
+
+				if (
+					response.status === 'requires_action' &&
+					response.next_action.type === 'redirect_to_url'
+				) {
+					window.location.href =
+						response.next_action.redirect_to_url.url;
+
+					return response.next_action.type;
+				}
+
+				// Card Payments.
+				return this.getStripe()
+					.confirmSetup( {
+						clientSecret: response.client_secret,
+						redirect: 'if_required',
+					} )
+					.then( ( confirmedSetupIntent ) => {
+						const { setupIntent, error } = confirmedSetupIntent;
+						if ( error ) {
+							throw error;
+						}
+
+						return setupIntent;
+					} );
+			} )
+			.catch( this.#handle_error_response );
+	}
+
+	/**
+	 * Updates a payment intent with data from order: customer, level3 data and and maybe sets the payment for future use.
+	 *
+	 * @param {string} intentId               The id of the payment intent.
+	 * @param {number} orderId                The id of the order.
+	 * @param {string} savePaymentMethod      'yes' if saving.
+	 * @param {string} selectedUPEPaymentType The name of the selected UPE payment type or empty string.
+	 *
+	 * @return {Promise} The final promise for the request to the server.
+	 */
+	updateIntent(
+		intentId,
+		orderId,
+		savePaymentMethod,
+		selectedUPEPaymentType
+	) {
+		// Don't update setup intents.
+		if ( intentId.includes( 'seti_' ) ) {
+			return;
+		}
+
+		return this.request( 'update_payment_intent', {
+			stripe_order_id: orderId,
+			payment_intent_id: intentId,
+			save_payment_method: savePaymentMethod,
+			selected_payment_type: selectedUPEPaymentType,
+		} )
+			.then( ( response ) => {
+				if ( response.result === 'failure' ) {
+					throw new Error( response.messages );
+				}
+				return response;
+			} )
+			.catch( this.#handle_error_response );
+	}
+
+	/**
+	 * Extracts the details about a payment intent from the redirect URL,
+	 * and displays the intent confirmation modal (if needed).
+	 *
+	 * @param {string} redirectUrl         The redirect URL, returned from the server.
+	 * @param {string} paymentMethodToSave The ID of a Payment Method if it should be saved (optional).
+	 * @return {Object|true} An object containing the redirect URL on success and a flag indicating
+	 *   if the page is the Pay for order page, or `true` if no confirmation is needed.
+	 */
+	confirmIntent( redirectUrl, paymentMethodToSave ) {
+		throw new Error( 'Not implemented!' );
+		const partials = redirectUrl.match(
+			/#wc-stripe-confirm-(pi|si):(.+):(.+):(.+)$/
+		);
+
+		if ( ! partials ) {
+			return true;
+		}
+
+		const isSetupIntent = partials[ 1 ] === 'si';
+		let orderId = partials[ 2 ];
+		const clientSecret = partials[ 3 ];
+		const nonce = partials[ 4 ];
+
+		const isChangingPayment = getStripeServerData()?.isChangingPayment;
+
+		// If we're on the Pay for Order page, get the order ID
+		// directly from the server data instead of relying on the hash.
+		if ( isChangingPayment ) {
+			orderId = getStripeServerData().orderId;
+		}
+
+		// After processing the intent, trigger the appropriate AJAX action.
+		const ajaxAction = isChangingPayment
+			? 'confirm_change_payment'
+			: 'update_order_status';
+
+		const confirmArgs = { clientSecret, redirect: 'if_required' };
+
+		const confirmAction = isSetupIntent
+			? this.getStripe().confirmSetup( confirmArgs )
+			: this.getStripe( true ).confirmPayment( confirmArgs );
+
+		// ToDo: Switch to an async function once it works with webpack.
+		const request = confirmAction
+			.then( ( result ) => {
+				const intentId =
+					( result.paymentIntent && result.paymentIntent.id ) ||
+					( result.setupIntent && result.setupIntent.id ) ||
+					( result.error &&
+						result.error.payment_intent &&
+						result.error.payment_intent.id ) ||
+					( result.error.setup_intent &&
+						result.error.setup_intent.id );
+
+				const ajaxCall = this.request( ajaxAction, {
+					order_id: orderId,
+					// Update the current order status nonce with the new one to ensure that the update
+					// order status call works when a guest user creates an account during checkout.
+					intent_id: intentId,
+					payment_method_id: paymentMethodToSave || null,
+				} );
+
+				return [ ajaxCall, result.error ];
+			} )
+			.then( ( [ verificationCall, originalError ] ) => {
+				if ( originalError ) {
+					throw originalError;
+				}
+
+				return verificationCall.then(
+					( response ) => response.return_url
+				);
+			} );
+
+		return {
+			request,
+			isChangingPayment,
+		};
+	}
+
+	/**
+	 * Process checkout and update payment intent via AJAX.
+	 *
+	 * @param {string} paymentIntentId ID of payment intent to be updated.
+	 * @param {Object} fields          Checkout fields.
+	 * @return {Promise} Promise containing redirect URL for UPE element.
+	 */
+	processCheckout( paymentIntentId, fields ) {
+		return this.request( 'checkout', {
+			...fields,
+			wc_payment_intent_id: paymentIntentId,
+		} )
+			.then( ( response ) => {
+				if ( response.result === 'failure' ) {
+					throw new Error( response.messages );
+				}
+				return response;
+			} )
+			.catch( this.#handle_error_response );
+	}
+
+	/**
+	 * Updates order status, if there is an error while confirming intent.
+	 *
+	 * @param {string} intentId The id of the Payment/Setup Intent.
+	 * @param {number} orderId  The id of the WC_Order.
+	 */
+	updateFailedOrder( intentId, orderId ) {
+		this.request( 'update_failed_order', {
+			intent_id: intentId,
+			order_id: orderId,
+		} ).catch( () => {
+			// If something goes wrong here,
+			// we would still rather throw the Stripe error rather than this one.
+		} );
+	}
+
+	/**
+	 * Saves the Stripe Payment Elements appearance settings in a transient on server.
+	 *
+	 * @param {Object} appearance      The appearance settings.
+	 * @param {string} isBlockCheckout Whether the request is from the block checkout.
+	 *
+	 * @return {Promise} The final promise for the request to the server.
+	 */
+	saveAppearance( appearance, isBlockCheckout = 'false' ) {
+		return this.request( 'save_appearance', {
+			appearance: JSON.stringify( appearance ),
+			is_block_checkout: isBlockCheckout,
+			theme_name: this.options?.theme_name,
+		} )
+			.then( ( response ) => {
+				return response.success;
+			} )
+			.catch( this.#handle_error_response );
+	}
+}

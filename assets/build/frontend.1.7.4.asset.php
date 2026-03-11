@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('jquery', 'moment', 'react', 'react-dom', 'react-jsx-runtime', 'wp-dom-ready', 'wp-hooks', 'wp-html-entities', 'wp-i18n'), 'version' => '3707faf7ab7fe1c3e27c');

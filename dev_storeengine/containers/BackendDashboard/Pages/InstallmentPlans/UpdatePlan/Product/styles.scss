@@ -1,0 +1,50 @@
+.storeengine-page-content__left{
+    .storeengine-content-section{
+        .kzui-table{
+            &--order-product{
+                margin-bottom: 24px;
+                margin-top: 24px;
+            }
+        }
+        .storeengine-order-details {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--storeengine-border-color);
+            &__left-section {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+            &__right-section {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-end;
+            }
+            &__transaction-id {
+                font-size: 14px;
+                font-weight: 400;
+                line-height: 140%;
+                color: #515A62;
+            }
+            &__order-id {
+                color: #101828;
+                font-size: 16px;
+                font-weight: 500;
+                line-height: 140%;
+            }
+        }
+    }
+}
+
+.storeengine-product-table-loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+

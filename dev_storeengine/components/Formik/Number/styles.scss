@@ -1,0 +1,75 @@
+.storeengine-number-field {
+	.form-info {
+		margin-bottom: 8px;
+	}
+
+	.form-body {
+		position: relative;
+
+		input {
+			border: 1px solid var(--storeengine-border-color);
+			border-radius: 4px;
+			padding: 10px 12px;
+			color: #101828;
+			height: 40px;
+			width: 100%;
+		}
+
+		.price-field {
+			width: 100%;
+			padding: 10px 12px 10px 60px;
+		}
+	}
+
+	&--short-field {
+		.form-body {
+			width: 350px;
+			.custom-short-field {
+				width: 350px;
+			}
+		}
+	}
+
+	.storeengine-price-input {
+		border: 1px solid var(--storeengine-border-color);
+		height: 40px;
+		border-radius: 4px;
+		overflow: hidden;
+		&:hover, &:focus {
+			border: 1px solid var(--storeengine-primary-color) !important;
+			box-shadow: none !important;
+			outline: none;
+		}
+
+		input[type=number] {
+			width: 100%;
+			border: none !important;
+			margin: 0 !important;
+			border-radius: 0;
+			&:hover, &:focus {
+				border: none !important;
+				box-shadow: none !important;
+				outline: none;
+			}
+			&:disabled {
+				color: inherit !important;
+			}
+		}
+	}
+
+	&--items {
+		display: flex;
+		align-items: center;
+		.storeengine-currency-field,
+		.storeengine-unit-field {
+			background: #F7F7F8;
+			padding: 10px;
+			line-height: 20px;
+			font-size: 14px;
+			border-radius: 0 4px 4px 0;
+			min-width: 34px;
+			text-align: center;
+			border-left: 1px solid var(--storeengine-border-color);
+		}
+	}
+}

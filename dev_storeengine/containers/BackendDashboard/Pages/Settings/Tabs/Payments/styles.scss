@@ -1,0 +1,175 @@
+.storeengine-tab-panel-content {
+    .storeengine-content-section--payment-method {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        .storeengine-payments-settings {
+            &__payment-types {
+                margin: 0;
+                display: flex;
+                flex-direction: column;
+            }
+        }
+    }
+}
+
+.storeengine-react-modal--payment-settings {
+    .storeengine-react-modal__content {
+        .storeengine-payment-settings-form {
+            .storeengine-btn {
+                &--payment-verity {
+                    margin-bottom: 24px;
+                }
+            }
+
+            .kzui-list-table--bank-transfer {
+                padding-top: 0;
+            }
+        }
+    }
+}
+
+.storeengine-payments--item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+	user-select: none;
+    padding: 10px 12px;
+    border: 1px solid var(--storeengine-border-color);
+    border-radius: 4px;
+    transition: display 0.5s ease, opacity 0.5s ease;
+    cursor: move;
+    &__title {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        color : var(--storeengine-text-color)   
+}
+    &__desccription {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 18px;
+        color : var(--storeengine-subtitle-color);
+    }
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        cursor: move;
+        &__left-section {
+            img {
+                width: 40px;
+            }
+            span {
+                cursor: move;
+            }
+        }
+        &__left-section, &__right-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            .storeengine-btn {
+                &--form-toggle {
+                    padding: 6px;
+                }
+            }
+        }
+    }
+    .storeengine-expandable-section {
+        border-top: 1px solid transparent;
+
+        &--open {
+            border-top: 1px solid var(--storeengine-border-color);
+        }
+
+        &-content {
+            padding: 16px;
+        }
+
+        &--open &-content {
+            padding: 16px;
+        }
+    }
+    &__info {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+    &__title {
+        min-width: 150px;
+        margin: 0;
+        background: #FFF;
+        width: 100%;
+		cursor: pointer;
+    }
+
+    svg {
+        width: 20px;
+        cursor: pointer;
+    }
+
+    .storeengine-checkbox--payment-section {
+        margin: 0;
+    }
+}
+
+.storeengine-repeater, .storeengine-repeated-fields, .storeengine-repeated-fields-wrapper{
+    border: 1px solid var(--storeengine-border-color);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.storeengine-repeater {
+    .storeengine-title-container {
+        .storeengine-title-subtitle {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+        }
+        .storeengine-btn--add-account {
+            padding: 8px 12px;
+        }
+    }
+    .storeengine-column-items-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0;
+        .storeengine-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .storeengine-repeated-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            .storeengine-text {
+                .storeengine-title {
+                    justify-content: flex-start;
+                    gap: 4px;
+                    margin: 0;
+                    padding-bottom: 4px;
+                    border-bottom: none;
+                }
+            }
+            &:last-child {
+                .storeengine-payment-bacs--accounts {
+                    .storeengine-text {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+        }
+    }
+    .storeengine-repeated-fields-wrapper {
+        .storeengine-btn--delete-item {
+            padding: 8px;
+        }
+    }
+}

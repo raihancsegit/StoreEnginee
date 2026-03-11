@@ -1,0 +1,130 @@
+.storeengine-admin-notice {
+	font-family: var(--storeengine-primary-font) sans-serif;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-top: 1px solid var(--storeengine-border-color);
+
+	* {
+		font-family: var(--storeengine-primary-font) sans-serif;
+	}
+
+	&:first-child {
+		border-top: 0;
+	}
+
+	&__wrapper {
+		display: flex;
+		gap: 12px;
+		align-items: center;
+		margin: 0;
+		padding: 16px 24px;
+	}
+
+	&.notice-large {
+		padding: 0;
+
+		.storeengine-admin-notice__wrapper {
+			padding: 20px;
+		}
+	}
+
+	&__icon {
+		position: relative;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--storeengine-primary-color);
+		padding: 16px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		.storeengine-icon {
+			font-size: 20px;
+
+			&::before {
+				color: #FFFFFF;
+			}
+		}
+
+		span {
+			display: inline;
+			font-size: 50px;
+			color: var(--storeengine-primary-color);
+		}
+	}
+
+	&__content {
+		p {
+			font-weight: 400;
+			font-size: 14px;
+			line-height: 20px;
+			color: var(--storeengine-subtitle-color);
+			margin: 0;
+			padding: 0;
+
+			&:not(:first-child) {
+				margin-top: 0.5em;
+			}
+		}
+	}
+
+	&__control {
+		.storeengine-btn {
+			color: #fff;
+			font-size: 14px;
+			font-weight: 600;
+			line-height: 17px;
+			padding: 12px 35px;
+			text-transform: none;
+		}
+	}
+
+	&.notice {
+		&-info {
+			//border-left-color: var(--storeengine-primary-color);
+
+			.storeengine-admin-notice__icon {
+				background: var(--storeengine-primary-color);
+			}
+		}
+
+		&-success {
+			//border-left-color: var(--storeengine-green-color);
+
+			.storeengine-admin-notice__icon {
+				background: var(--storeengine-green-color);
+			}
+		}
+
+		&-warning {
+			//border-left-color: var(--storeengine-warning-color);
+
+			.storeengine-admin-notice__icon {
+				background: var(--storeengine-warning-color);
+			}
+		}
+
+		&-error {
+			//--storeengine-error-color: #FF4D4D;
+			border-left-color: var(--storeengine-error-color);
+
+			.storeengine-admin-notice__icon {
+				background: var(--storeengine-error-color);
+			}
+		}
+	}
+
+	&-close {
+		&.notice-dismiss {
+			&::before {
+				display: none;
+			}
+			.storeengine-icon {
+				display: flex;
+				font-size: 20px;
+			}
+		}
+	}
+}

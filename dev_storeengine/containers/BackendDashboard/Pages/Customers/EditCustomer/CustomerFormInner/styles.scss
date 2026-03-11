@@ -1,0 +1,59 @@
+.storeengine-secondary-topbar {
+    padding: 0 24px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    &__title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 140%;
+        z-index: 9;
+        pointer-events: none;
+    }
+}
+.storeengine-page-content--customer {
+    display: flex;
+    gap: 24px;
+    justify-content: space-between;
+    .double-fields {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .storeengine-form-group {
+        margin-bottom: 24px;
+        &--create-customer {
+            width: 100%;
+            .form-body {
+                input {
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+	.storeengine-page-content {
+		&__right, &__left {
+			.storeengine-content-section {
+				&-heading {
+					display: flex;
+					justify-content: space-between;
+					align-items: center;
+					border-bottom: 1px solid var(--storeengine-border-color);
+					margin-bottom: 24px;
+					padding-bottom: 20px;
+					.storeengine-content-section {
+						&--title {
+							font-size: 18px;
+							margin: 0;
+						}
+					}
+				}
+			}
+		}
+	}
+}

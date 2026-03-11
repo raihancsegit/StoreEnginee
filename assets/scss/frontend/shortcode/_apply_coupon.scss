@@ -1,0 +1,33 @@
+.storeengine-ajax-apply-coupon-form {
+	display: inline-flex;
+	gap: 10px;
+
+	input[type="text"] {
+		width: 100%;
+		height: 50px;
+		max-width: 500px;
+	}
+
+	input[type="text"] {
+		padding: 8px 13px;
+		border: 1px solid var(--storeengine-border-color);
+
+		&:focus {
+			outline: 0;
+		}
+	}
+
+	input[type="submit"] {
+		padding: 10px 13px;
+		background: var(--storeengine-primary-color);
+		border-color: var(--storeengine-primary-color);
+		cursor: pointer;
+		border-radius: 4px;
+		color: #fff;
+		font-size: 18px;
+		font-weight: 500;
+		line-height: 30px;
+		border: 0;
+	}
+}
+

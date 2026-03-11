@@ -1,0 +1,40 @@
+.storeengine-frontend-dashboard {
+	min-width: 100%;
+
+	h1, h2, h3, h4, h5, h6, p {
+		font-family: inherit;
+	}
+
+	.storeengine-col-lg-12 {
+		display: flex;
+		justify-content: center;
+		gap: 24px;
+	}
+
+	td, th {
+		border: 1px solid var(--storeengine-border-color);
+		text-align: left;
+		padding: 8px;
+	}
+
+	.storeengine-address__from input[type=date], .storeengine-address__from input[type=email], .storeengine-address__from input[type=number], .storeengine-address__from input[type=password], .storeengine-address__from input[type=search], .storeengine-address__from input[type=tel], .storeengine-address__from input[type=text], .storeengine-address__from input[type=url], .storeengine-address__from select, .storeengine-address__from textarea, .storeengine-address__from-account [type=password], .storeengine-address__from-account input[type=text], .storeengine-address__from-account input[type=email] {
+		padding: 8px 13px;
+		width: 100%;
+	}
+
+	.storeengine-address__from input[type=submit], .storeengine-address__from-account input[type=submit] {
+		padding: 8px 13px;
+		background: var(--storeengine-primary-color);
+		border: initial;
+		cursor: pointer;
+		border-radius: 4px;
+		color: var(--storeengine-white-color);
+		margin-top: 20px;
+	}
+}
+@media (max-width: 425px) {
+	.storeengine-frontend-dashboard .storeengine-container .storeengine-row .storeengine-col-lg-12 {
+		gap: 12px;
+		flex-direction: column;
+	}
+}

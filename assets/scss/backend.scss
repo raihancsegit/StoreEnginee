@@ -1,0 +1,25 @@
+@forward './backend/reset';
+@forward './common/global';
+@forward './common/status';
+@forward './common/notice';
+@forward './common/transitions';
+
+.storeengine-admin {
+	position: relative;
+	min-height: calc(100vh - 100px);
+	top: 0;
+	width: 100% !important;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	background: #F2F2F3;
+}
+
+.storeengine-addon-card-svg-icon {
+	width: 46px;
+	height: 46px;
+	border-width: 1px;
+	border-style: solid;
+	padding: 8px;
+	border-radius: 4px;
+}

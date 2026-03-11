@@ -1,0 +1,14 @@
+.storeengine-btn {
+    &--affiliate-modal {
+        border: 1px solid var(--storeengine-border-color) !important;
+        padding: 4px 6px;
+        transition: border-color 0.3s, color 0.3s;
+        &:hover {
+            border-color: var(--storeengine-primary-color) !important;
+            color: var(--storeengine-primary-color);
+        }
+    }
+    &--referralUrl {
+        padding: 0 4px !important;
+    }
+}

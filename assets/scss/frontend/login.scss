@@ -1,0 +1,95 @@
+.storeengine-login-form-wrapper {
+    background: #fff;
+    padding: 30px 50px 10px;
+    margin: 30px auto;
+    border: 1px solid var(--storeengine-border-color);
+    box-sizing: border-box;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    &:hover {
+        box-shadow: 0 20px 40px var(--storeengine-border-color);
+    }
+
+    .storeengine-login-form-heading {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .storeengine-form-group {
+        margin-bottom: 20px;
+        &__title {
+            margin: 0 0 8px 0;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        &__inner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            input[type="checkbox"] {
+                width: 20px;
+                height: 20px;
+                margin-right: 10px;
+                border: 1px solid #EAEBEE;
+            }
+
+            label {
+                margin: 0;
+                cursor: pointer;
+                font-size: 1rem;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+
+        p {
+            display: none;
+        }
+    }
+
+    .storeengine-login-form-info {
+        text-align: center;
+    }
+
+    .storeengine-form-control {
+        border: 1px solid var(--storeengine-border-color) !important;
+        width: 100%;
+        height: 40px;
+        padding: 0 12px;
+        border-radius: 4px;
+        &:hover, &:focus {
+            border: 1px solid var(--storeengine-primary-color) !important;
+            box-shadow: none !important;
+            outline: none;
+        }
+    }
+
+	.storeengine-password-wrapper {
+		position: relative;
+		.storeengine-form-control {
+			padding: 0 42px 0 12px;
+		}
+		.toggle-password {
+			position: absolute;
+			max-height: 40px;
+			padding: 12px;
+			margin: 0;
+			top: 0;
+			right: 0;
+			font-size: 20px;
+			cursor: pointer;
+			color: gray;
+			background: transparent;
+			border: none;
+			box-shadow: none;
+			border-top-right-radius: 4px;
+			border-bottom-right-radius: 4px;
+			/*&:hover, &:focus {
+				box-shadow: none;
+				outline: none;
+			}*/
+		}
+	}
+}

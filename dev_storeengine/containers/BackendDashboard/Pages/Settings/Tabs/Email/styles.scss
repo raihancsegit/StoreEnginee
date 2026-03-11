@@ -1,0 +1,109 @@
+.storeengine-content-section--email {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    .storeengine-settings-tab-content__email {
+        .storeengine-text {
+            &--email-name {
+                margin-top: 24px;
+            }
+
+            &--email-name, &--email-address {
+                display: flex;
+                justify-content: space-between;            
+                .storeengine-title-subtitle {
+                    margin-bottom: 0;
+                }
+                .storeengine-column-items {
+                    width: 50%;
+                }
+            }
+        }
+
+        .form-group {
+            display: flex;
+            .form-info {
+                > label {
+                    position: relative;
+                    font-weight: 500;
+                    word-break: break-word;
+                }
+            }
+            &--footer-text {
+                margin-top: 30px;
+                z-index: 999;
+                position: relative;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 10px;
+                    label {
+                        display: inline-block;
+                        min-width: 150px;
+                    }
+                .form-body {
+                    width: 100%;
+                }
+            }
+        }
+
+        // .storeengine-flex {
+        //     .storeengine-custom-select {
+        //         &--content-type {
+        //             width: 200px;
+        //         }
+        //     }
+        // }
+    }
+
+    .storeengine-settings-email-template{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        &__body {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            .email-checkbox{
+                margin: 0;
+            }
+        }
+    }
+}
+
+.storeengine-react-modal--email {
+    .storeengine-react-modal {
+        &__content {
+            padding: 0 !important;
+            .storeengine-email-setting-wrap {
+                display: flex;
+                gap: 16px;
+                padding: 24px;
+                .storeengine-email-settings-control {
+                    width: 55%;
+                    background: #fff;
+                    padding: 24px;
+                    border: 1px solid var(--storeengine-border-color);
+                    border-radius: 4px;
+                    .form-group {
+                        gap: 8px;
+                    }
+                    .storeengine-text--email-text-field {
+                        display: flex;
+                        flex-direction: column;
+                        .form-body {
+                            input {
+                                width: 100%;
+                            }
+                        }
+                    }
+                }
+                .storeengine-email-settings-control {
+                    .storeengine-btn {
+                        margin-bottom: 10px;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+.form-group {
+    &--additional-content {
+        display: flex;
+        flex-direction: column;
+    }
+    .form-body {
+        .desc {
+            display: flex;
+            justify-content: flex-start;
+        }
+    }
+}

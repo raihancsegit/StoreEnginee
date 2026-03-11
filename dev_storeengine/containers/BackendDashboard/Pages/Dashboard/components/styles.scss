@@ -1,0 +1,58 @@
+.storeengine-analytics {
+	box-sizing: border-box;
+
+	* {
+		box-sizing: border-box;
+	}
+
+	.storeengine-analytics-product {
+		min-width: 200px;
+	}
+
+}
+
+.storeengine-dashboard-chart-container {
+	background: #fff;
+	border-radius: 4px;
+	flex: 1 1 0;
+	min-width: 0;
+	box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+
+	&__chart-wrapper {
+		padding: 16px;
+		min-height: 342px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		transition: all 0.3s ease-in-out;
+	}
+}
+
+
+// Medium devices (tablets, 768px and up)
+@media (min-width: 768px) and (max-width: 991.98px) {
+	.storeengine-dashboard-section__filters--filter {
+		flex: 0 0 calc(50% - 8px);
+		width: calc(50% - 8px);
+		margin: 0;
+
+		> :last-child {
+			flex-grow: 1;
+			flex-shrink: 0;
+			//width: 100%;
+		}
+
+		input[type="date"] {
+			padding: 10px 8px;
+		}
+	}
+
+	// .storeengine-feedback-section {
+	// 	&__chart-card {
+	// 		flex: 0 0 60%;
+	// 	}
+	// 	&__list-card {
+	// 		flex: 0 0 40%;
+	// 	}
+	// }
+}

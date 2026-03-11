@@ -1,0 +1,87 @@
+.storeengine-upload-image {
+    &__entry-top {
+        width: 100%;
+        .storeengine-multi-upload-container {
+            border: 1px solid var(--storeengine-primary-border-color);
+            border-radius: 8px;
+            &__item {
+                padding: 12px;
+                border: 1px solid var(--storeengine-border-color);
+                &:not(:last-child) {
+                    margin-bottom: 16px;
+                }
+
+                .storeengine-btn--delete {
+                    padding: 0;
+                    &:hover {
+                        .storeengine-icon--trash {
+                            &::before {
+                                color: var(--storeengine-error-color);
+                            }
+                        }
+                    }
+                }
+
+                &__details {
+                    display: flex;
+                    align-items: center;
+                    gap: 16px;
+                }
+            }
+
+            .storeengine-upload-image-wrap {
+                width: 100px;
+                height: 44px;
+            }
+        }
+
+        .storeengine-upload-image__entry-left-empty .storeengine-upload-empty-image-wrap {
+            display: flex;
+            flex-direction: column;
+            border: 1px dashed var(--storeengine-gray-color);
+            border-radius: 4px;
+            img {
+                width: 200px;
+                height: 120px;
+            }
+
+            span {
+                text-align: center;
+            }
+        }
+    }
+
+    &__entry-bottom {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		width: 100%;
+		&--blank{
+			display: none !important;
+		}
+    }
+
+    &__image {
+        width: 200px;
+        img {
+            width: 100%;
+        }
+    }
+
+    &__empty-placeholder {
+        width: 200px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+        img {
+            width: 100%;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+}

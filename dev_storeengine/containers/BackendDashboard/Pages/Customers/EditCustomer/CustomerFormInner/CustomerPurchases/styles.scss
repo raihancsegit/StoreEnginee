@@ -1,0 +1,20 @@
+.storeengine-purchase-list-items {
+    display: flex;
+    flex-direction: column;
+    .storeengine-purchase-item {
+        &__left-container {
+            display: flex;
+            flex-direction: column;
+            .storeengine-purchase-item-title {
+                font-size: 16px;
+                font-weight: 500;
+                line-height: 36px;
+            }
+            .storeengine-purchase-item-quantity {
+                font-size: 14px;
+                font-weight: 400;
+                line-height: 30px;
+            }
+        }
+    }
+}

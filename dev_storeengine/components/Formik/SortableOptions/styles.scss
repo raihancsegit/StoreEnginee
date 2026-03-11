@@ -1,0 +1,49 @@
+.storeengine-sortable-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    .invisible{
+        color: #abb2ba;
+        .storeengine-sortable-list__item-control{
+            .dashicons {
+                &::before {
+                    color: #abb2ba;
+                }
+            }
+        }
+    }
+    &__item {
+        width: 200px;
+        list-style: none;
+        padding: 0 0 0 12px;
+        border: 1px solid #dddddd;
+        color: #556068;
+        background: #ffffff;
+        cursor: move;
+        line-height: 38px;
+        margin: 0 0 10px;
+        border-radius: 3px;
+		user-select: none;
+        z-index: 99999;
+        &-label {
+            vertical-align: middle;
+			cursor: move;
+            .storeengine-icon {
+                margin-right: 4px;
+            }
+        }
+        &-control {
+            float: right;
+            position: relative;
+            font-size: 18px;
+            padding: 9px 12px;
+            background: #fff;
+            border: 0;
+            cursor: pointer;
+            .storeengine-checked-is-true {
+                color: var(--storeengine-primary-color);
+            }
+        }
+    }
+}

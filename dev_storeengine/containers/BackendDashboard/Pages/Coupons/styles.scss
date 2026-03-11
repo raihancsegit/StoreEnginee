@@ -1,0 +1,75 @@
+.storeengine-btn--add-coupon  {
+    gap: 8px;
+}
+
+.cart-list-wrap--coupons {
+    .rdt_Table {
+        .rdt_TableHead .rdt_TableCol {
+            .rdt_TableCol_Sortable {
+                color: #101828;
+                font-size: 14px;
+                font-weight: 500;
+            }
+        }
+
+        .rdt_TableBody .rdt_TableRow .rdt_TableCell {
+            font-size: 14px;
+            color: #101828;
+
+
+            .amount-cell {
+                &--currency {
+                    color: var(--storeengine-gray-color);
+                }
+            }
+
+            .status-cell {
+                .active {
+                    color: #00AD6B;
+                    background-color: #ECF9F3;
+                    padding: 4px 12px;
+                    border-radius: 4px;
+                }
+
+                .inactive {
+                    color: #FF991F;
+                    background-color: #FFFAE6;
+                    padding: 4px 12px;
+                    border-radius: 4px;
+                }
+
+                .trash {
+                    color: #FF4D4D;
+                    background-color: #FFEDED;
+                    padding: 4px 12px;
+                    border-radius: 4px;
+                }
+            }
+        }
+    }
+}
+
+.storeengine-page-content--coupon {
+    .kzui-list-table--coupons .kzui-list-table__container .kzui-list-table__table .kzui-list-table__table-body .kzui-list-table__table-body-row .kzui-list-table__table-row-cell {
+        
+        .storeengine-btn {
+            &--fixed-time {
+                padding: 4px;
+                margin-top: 8px;
+            }
+            
+        }
+    }
+    .storeengine-coupon-item-label {
+        color: var(--storeengine-primary-color);
+        text-decoration: none;
+    }
+    .storeengine-btn--coupon-copy {
+        padding: 4px 8px;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 140%;
+        margin-top: 6px;
+        gap: 8px;
+    }
+}

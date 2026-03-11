@@ -1,0 +1,17 @@
+.storeengine-separator {
+    border-bottom: 1px solid var(--storeengine-border-color);
+    margin: 0;
+    &--top {
+        border-bottom: 1px solid var(--storeengine-border-color);
+        margin: 16px 0 0 0 ;
+    }
+    &--bottom {
+        border-bottom: 1px solid var(--storeengine-border-color);
+        margin: 0 0 16px 0 ;
+    }
+
+    &--top, &--bottom {
+        border-bottom: 1px solid var(--storeengine-border-color);
+        margin: 16px 0 16px 0 ;
+    }
+}

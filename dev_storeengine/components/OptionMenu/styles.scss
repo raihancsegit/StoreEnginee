@@ -1,0 +1,110 @@
+.storeengine-dropdown-menu{
+    border: 1px solid #DFE1E2;
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+    background: transparent;
+    padding-top: 4px;
+    &:focus, &:hover {
+        outline: none;
+        background: none !important;
+        color: none;
+        .storeengine-icon  {
+            &::before {
+                color: #000;
+            }
+        }
+    }
+
+    .storeengine-icon  {
+        font-weight: 500;
+        pointer-events: none;
+        &::before {
+            color: #000;
+        }
+    }
+
+    svg {
+        height: 16px;
+        pointer-events: none;
+        margin: 4px 0 0 0;
+    }
+
+    &__lists {
+        .storeengine-more-options{
+            position: relative;
+            min-width: 175px;
+            z-index: 99999;
+            border-radius: 4px;
+            background: #ffff;
+            border: 1px solid #DFE1E2;
+            box-shadow: 0px 12px 24px -4px #10182814;
+            margin: 0;
+            padding: 10px;
+            &__item{
+                cursor: pointer;
+                margin-bottom: 0;
+                border-radius: 6px;
+                list-style: none;
+                a, button{
+                    cursor: pointer;
+                    border: none;
+                    width: 100%;
+                    background: #ffff;
+                    border-radius: 6px;
+                    padding: 8px 10px 8px 10px;
+                    color: var(--storeengine-text-color);
+                    display: flex;
+                    align-items: flex-start;
+                    &:hover{
+                        background: #F7F7F8;
+                        border-radius: 6px;
+                    }
+                    .storeengine-icon{
+                        margin-right: 10px;
+                        &--edit, &--go-on {
+                            &::before{
+                                font-size: 14px;
+                                color: black;
+                            }
+                        }
+                        &--trash {
+                            &::before {
+                                font-size: 20px;
+                                color: black;
+                                margin-left: -4px;
+                            }
+                        }
+                        &--restore {
+                            &::before {
+                                font-size: 22px;
+                                color: black;
+                                margin-left: -6px;
+                            }
+                        }
+                    }
+                    .storeengine-btn--label {
+                        pointer-events: none;
+                        font-size: 12px;
+                    }
+                }
+                .storeengine-btn--trash {
+					--text-color: #FF4D4D;
+                    color: #FF4D4D;
+                    .storeengine-icon {
+                        &::before {
+                            color: #FF4D4D;
+                        }
+                    }
+
+                    &:hover {
+                        color: #FF4D4D;
+                    }
+                }
+                .storeengine-option-separator {
+                    margin: 4px 0;
+                }
+            }
+        }
+    }
+}

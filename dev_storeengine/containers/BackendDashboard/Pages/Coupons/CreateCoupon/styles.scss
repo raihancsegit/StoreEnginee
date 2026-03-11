@@ -1,0 +1,269 @@
+.storeengine-btn--coupon-select-product {
+    gap: 8px;
+}
+
+.storeengine-page-content__coupon {
+    .storeengine-sub-top-header {
+        padding: 0;
+    }
+}
+
+.storeengine-page-content--coupon-list {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    .storeengine-page-content {
+        &__right, &__left {
+            .storeengine-content-section {
+                &__general {
+                    padding-bottom: 0;
+                    .storeengine-flex {
+                        position: relative;
+                        .storeengine-generate-coupon {
+                            position: absolute;
+                            right: 0;
+                            top: 0;
+                            button {
+                                cursor: pointer;
+                                color: #008DFF;
+                                padding: 0;
+                                span {
+                                    padding: 0;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                &__amount {
+                    &--body {
+                        .storeengine-form-group {
+                            margin-top: 24px;
+                        }
+                    }
+                }
+
+                &__duration {
+                    .storeengine-mt-4 {
+                        .storeengine-title {
+                            width: 160px;
+                        }
+                    }
+
+                    .form-group {
+                        &--create-coupon-checkbox {
+                            justify-content: start;
+                            flex-direction: row-reverse;
+                            gap: 12px;
+                        }
+                    }
+
+                    .storeengine-text--time-duration {
+                        margin-bottom: 0;
+                    }
+                }
+
+                &__who-can-use {
+                    &--field {
+                        width: 90%;
+                        padding: 10px;
+                    }
+                }
+
+                &__limit {
+                    .storeengine-number-field {
+                        margin-bottom: 4px;
+						.storeengine-title-container {
+							display: flex;
+							flex: 1 0 auto;
+							align-items: center;
+							.storeengine-title-subtitle {
+								margin: 0;
+							}
+						}
+						.storeengine-number-field--items {
+							flex: 0 1 auto;
+						}
+                    }
+                }
+            }
+        }
+
+        &__right {
+            .storeengine-content-section {
+                &__customer {
+                    .storeengine-form-group {
+                        margin-bottom: 24px;
+                    }
+                }
+            }
+        }
+
+        &__left {
+            .storeengine-content-section {
+                &__product-canvas {
+                    width: 100%;
+                    height: 240px;
+                    border: 1px solid #DFE1E2;
+                    border-radius: 4px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    text-align: center;
+                    .select-product {
+                        background-color: var(--storeengine-primary-color);
+                        color: #ffff;
+                        border-radius: 4px;
+                        padding: 8px 16px;
+                        border: 0;
+                        cursor: pointer;
+                        margin: 0 8px;
+                        box-shadow: 0 8px 16px 0 var(--storeengine-primary-color);
+                    }
+
+                    .product-subtitle {
+                        font-size: 14px;
+                        color: #8E949A;
+                    }
+                }
+
+                &__payment {
+                    display: flex;
+                    flex-direction: column;
+                    &--details {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        .label {
+                            text-transform: capitalize;
+                        }
+
+                        .title {
+                            font-weight: 500;
+                        }
+
+                        .currency {
+                            color: var(--storeengine-gray-color);
+                            text-transform: uppercase;
+                        }
+                    }
+
+                    .border-bottom {
+                        border-bottom: 1px solid var(--storeengine-border-color);
+                    }
+
+                    .payment-method {
+                        margin-top: 16px;
+                        display: flex;
+                        justify-content: end;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.storeengine-coupon-create-radio-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.storeengine-coupon-radio-buttons {
+    padding: 12px 16px;
+    border: 1px solid var(--storeengine-border-color);
+    border-radius: 4px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+    &:not(:last-child) {
+		margin-bottom: 16px;
+	}
+
+	&:first-child {
+        .storeengine-coupon-amount-type {
+            display: none;
+        }
+    }
+
+    .storeengine-coupon-amount-type {
+        .storeengine-number-field {
+            margin-bottom: 0;
+        }
+    }
+
+	.storeengine-desc-field {
+		font-size: 12px;
+		font-style: normal;
+		color: #757575;
+		text-align: right;
+	}
+}
+
+.storeengine-btn--coupon-code {
+    border: 1px solid var(--storeengine-border-color);
+    padding: 8px 12px;
+    transition: border-color 0.3s, color 0.3s;
+    &:hover {
+        border-color: var(--storeengine-primary-color);
+		--text-color: var(--storeengine-primary-color);
+        color: var(--storeengine-primary-color);
+    }
+}
+
+.storeengine-content-section {
+    &__minimum-purchase-requirements {
+        .storeengine-minimum-purchase-requirements {
+			&__items {
+				display: flex;
+				flex-direction: column;
+				gap: 16px;
+			}
+
+            &__item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+				gap: 12px;
+				//min-height: 42px;
+                .storeengine-form-group {
+                    &--invoice {
+                        width: 150px;
+                        margin-bottom: 0;
+                    }
+                }
+            }
+
+            &__label {
+                cursor: pointer;
+                white-space: nowrap;
+            }
+        }
+    }
+    &__specific-product {
+        .storeengine-specific-product-options {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            width: 100%;
+            &__item {
+                width: 100%;
+                .storeengine-react-select__value-container{
+                    padding: 0 8px;
+                }
+            }
+            .storeengine-specific-product-warning {
+                margin-bottom: 8px;
+                .storeengine-icon {
+                    margin-top: 4px;
+                    &::before {
+                        font-size: 18px;
+                    }
+                }
+                .storeengine-title-subtitle {}
+            }
+        }
+    }
+}

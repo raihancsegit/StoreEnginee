@@ -1,0 +1,331 @@
+$editor-font: 'sans-serif';
+
+.storeengine-react-modal--custom-html {
+    .storeengine-react-modal__content {
+        padding-bottom: 24px;
+    }
+}
+
+.storeengine-block-editor {
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    border-radius: 4px;
+    .edit-post-visual-editor {
+        min-height: 300px;
+        &__content-area {
+            background: #fff;
+            padding: 20px 20px 30px 20px !important;
+        }
+
+        .editor-styles-wrapper>.is-root-container {
+            padding-top: 0 !important;
+            p {
+                font-size: 14px;
+                margin-top: 0;
+            }
+        }
+    }
+
+    .interface-interface-skeleton {
+        position: static;
+    }
+
+    button.components-button {
+        border: unset;
+        &:hover {
+            background: unset;
+            color: unset;
+        }
+    }
+}
+
+.storeengine-custom-editor-controls {
+    width: 100%;
+    textarea {
+        width: 100%;
+        height: 200px;
+        border: 1px solid var(--storeengine-border-color);
+        border-radius: 4px;
+        padding: 12px 24px;
+        margin-bottom: 20px;
+    }
+
+    .storeengine-btn {
+        margin-left: auto;
+    }
+}
+
+// editor modal
+.ql-html-popupContainer {
+    border-radius: 4px !important;
+    margin-top: 40px;
+    .ql-html-textContainer {
+        padding: 20px 30px;
+        .ql-html-popupTitle {
+            display: none;
+        }
+
+        .ql-html-textArea {
+            max-height: unset;
+            min-height: unset;
+            height: calc(100% - 85px) !important;
+            border-radius: 4px;
+            .ql-editor::-webkit-scrollbar {
+                display: none; /* for Chrome, Safari, and Opera */
+            }
+
+            .ql-code-block-container {
+                height: 100%;
+                overflow-y: scroll;
+            }
+
+            .ql-code-block-container::-webkit-scrollbar {
+                display: none; /* for Chrome, Safari, and Opera */
+            }
+        }
+
+        .ql-html-buttonGroup {
+            left: calc(94% - 96px);
+            button {
+                padding: 4px 12px;
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+.ql-toolbar.ql-snow .ql-formats {
+    margin-right: 0px;
+}
+.ql-container.ql-snow,
+.ql-toolbar.ql-snow {
+	border-color: var(--storeengine-border-color) !important;
+}
+.ql-toolbar {
+    margin: 0 !important;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    z-index: 9;
+    background: #fff;
+    .ql-formats {
+        background: var(--storeengine-background-color);
+        border-radius: 4px;
+        padding: 4px;
+        height: 30px;
+        margin-top: 4px;
+        margin-left: 4px;
+        .ql-pdf {
+            margin-right: 10px;
+            background: #FFECCA;
+            border-radius: 4px;
+            padding: 4px 8px;
+            width: 100%;
+            &::before {
+                content: "PDF"
+            }
+        }
+
+        .ql-audio {
+            margin-right: 10px;
+            background: #FFECCA;
+            min-width: 44px !important;
+            border-radius: 4px;
+            padding: 4px 8px;
+            width: 100%;
+            &::before {
+                content: "AUDIO"
+            }
+        }
+
+        .ql-htmlEditButton {
+            margin-right: 10px;
+            background: #FFECCA;
+            border-radius: 4px;
+            padding: 4px 8px;
+            width: 100%;
+            &::before {
+                content: "Table"
+            }
+        }
+
+        .ql-customHTML {
+            margin-right: 10px;
+            background: #FFECCA;
+            border-radius: 4px;
+            padding: 4px 8px;
+            width: 100%;
+            &::before {
+                content: "HTML";
+                margin-left: -5px;
+            }
+        }
+        .ql-video {
+            background: #FFECCA;
+            border-radius: 4px;
+            padding: 4px 8px;
+            width: 100%;
+        }
+    }
+
+    .ql-formats:nth-last-child(1) {
+        background: #FFECCA;
+        padding: 4px;
+    }
+
+    button {
+        padding: 4px 6px;
+    }
+}
+
+.ql-container {
+    min-height: 400px;
+    max-height: 400px;
+    border-radius: 0 0 4px 4px;
+    overflow-y: scroll;
+    margin-top: -10px;
+    .ql-editor {
+        position: absolute;
+        top: 8px;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        strong {
+            font-weight: 700;
+        }
+
+        li[data-list=bullet] .ql-ui {
+            width: 0;
+            height: 0;
+        }
+
+        .storeengine-custom-video, .storeengine-custom-audio {
+            width: 100%;
+        }
+    }
+
+    .ql-editor::-webkit-scrollbar {
+        display: none; /* for Chrome, Safari, and Opera */
+    }
+}
+
+.ql-container::-webkit-scrollbar {
+    display: none; /* for Chrome, Safari, and Opera */
+}
+
+.ql-snow {
+    border: 1px solid var(--storeengine-border-color);
+}
+
+@media all and (max-width: 1440px) {
+    .ql-html-popupContainer {
+        .ql-html-textContainer {
+            .ql-html-buttonGroup {
+                left: calc(90% - 96px);
+            }
+        }
+    }
+}
+
+.storeengine-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    &__options {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        border: 1px solid var(--storeengine-border-color);
+        border-radius: 4px;
+        padding: 4px;
+        .storeengine-btn {
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 140%;
+            border: 1px solid transparent;
+            min-width: 100px;
+            &:focus,
+            &:hover {
+                border: 1px solid var(--storeengine-border-color);
+            }
+        }
+    }
+    &__content {
+        .storeengine-editor-container {
+            width: 100%;
+            min-height: 400px;
+            background: #f6f7f9;
+            border: 1px solid var(--storeengine-border-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            .store-editor-preview {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 8;
+                opacity: 0.1;
+            }
+            .storeengine-btn--editor-full-screen {
+                z-index: 9;
+            }
+        }
+    }
+    .storeengine-gutenberg-editor-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0,0,0,0.6);
+        z-index: 9999;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        margin-top: 30px;
+        .storeengine-gutenberg-editor {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            &__header {
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 12px;
+                background: #f7f7f7;
+                border-bottom: 1px solid #e5e5e5;
+                .storeengine-title {
+                    font-size: 18px;
+                    font-weight: 800;
+                }
+                .storeengine-btn {
+                    padding: 4px;
+                    border: 1px solid var(--storeengine-error-color);
+                    .storeengine-icon {
+                        &::before {
+                            color: var(--storeengine-error-color);
+                        }
+                    }
+                }
+            }
+            iframe {
+                flex: 1;
+                border: 0;
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+}

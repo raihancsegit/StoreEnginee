@@ -1,0 +1,116 @@
+// Loop Item
+.storeengine-product {
+	border: none;
+	margin-bottom: 30px;
+	&__thumbnail {
+		max-width: 100%;
+		height: auto;
+		border-radius: 8px;
+	}
+	&__title {
+		margin: 0;
+		margin-bottom: 12px;
+		text-transform: capitalize;
+		font-size: 24px;
+		font-weight: 500;
+		color: var(--storeengine-text-color);
+		a {
+			text-decoration: none;
+		}
+	}
+	&__body, &__footer {
+		text-align: center;
+	}
+	&__simple-price {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		column-gap: 8px;
+		ins {
+			text-decoration: none;
+			.storeengine-price {
+				font-size: 20px;
+				color: var(--storeengine-text-color);;
+			}
+		}
+		del {
+			color: var(--storeengine-subtitle-color);
+			.storeengine-price {
+				font-size: 14px;
+				color: var(--storeengine-subtile-color);
+			}
+		}
+	}
+	&__multi-prices {
+		.storeengine-dropdown__toggle {
+			flex-direction: column;
+		}
+	}
+	&__multi-price {
+		padding: 8px;
+		border-bottom: 1px solid #DDDEDF;
+		font-size: 14px;
+		color: var(--storeengine-text-color);
+		&:hover {
+			color: #646C73;
+			background: #F4F5F5;
+			cursor: pointer;
+			label {
+				cursor: pointer;
+				color: #646C73;
+				background: #F4F5F5;
+			}
+		}
+
+		span.storeengine-icon--arrow-square-down {
+			display: none;
+		}
+
+		&:last-child {
+			border-bottom: none;
+		}
+		label { // Price Item holder
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 8px;
+		}
+	}
+}
+// Price Item
+.storeengine-loop-product-price-summery {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	ins {
+		text-decoration: none;
+		.storeengine-price {
+			font-size: 14px;
+			color: var(--storeengine-text-color);
+		}
+	}
+	del {
+		color: #646C73;
+		.storeengine-price {
+			font-size: 12px;
+			color: #646C73;
+		}
+	}
+	.storeengine-loop-product-price-value {
+		line-height: 1;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		column-gap: 3px;
+	}
+}
+.storeengine-loop-product-price-details {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	font-size: 11px;
+	font-style: italic;
+	&:empty {
+		display: none;
+	}
+}

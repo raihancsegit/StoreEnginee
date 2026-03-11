@@ -1,0 +1,25 @@
+@forward './common/global';
+@forward './common/classes-library';
+@forward './vendor/grid';
+@forward './common/form-group';
+@forward './common/dropdown';
+@forward './common/notice';
+@forward './common/status';
+@forward './frontend/loop';
+@forward './frontend/archive';
+@forward './frontend/single';
+@forward './frontend/global';
+@forward './frontend/dashboard';
+@forward './frontend/login';
+@forward './frontend/shortcode';
+@forward './frontend/floating-cart';
+@forward './frontend/theme-capabilities/theme-capabilities';
+@forward './frontend/or-divider';
+@forward './frontend/mini-cart';
+@forward './frontend/order-bumps';
+@forward './frontend/installment-plan';
+
+.storeengine-thumbnail {
+	max-width: 100%;
+	height: auto;
+}

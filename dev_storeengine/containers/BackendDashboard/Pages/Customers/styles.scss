@@ -1,0 +1,67 @@
+.storeengine-btn--createCustomerCancel {
+    border: 1px solid #DEDEDE;
+
+    &:hover,
+    &:focus {
+        background: #f6f7f9;
+
+        &::before {
+            transition: all .3s ease;
+            color: #BDBDBD;
+        }
+    }
+}
+
+
+.storeengine-react-modal {
+    &--create-customer {
+        .storeengine-react-modal__content {
+            .storeengine-create-password {
+                position: relative;
+
+                .storeengine-btn {
+                    &--generate-password {
+                        position: absolute;
+                        top: 0;
+                        right: 0;
+                        cursor: pointer;
+                        background: #fff;
+                        color: #008DFF;
+                        padding: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.kzui-table--customers {
+    .kzui-table__container {
+        .kzui-table__sub-header {
+            .kzui-table__sub-header-left {
+                .kzui-list-table-sub-header-actions-right {
+                    width: 100%;
+
+                    .storeengine-search-component {
+                        width: 100%;
+
+                        input {
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.storeengine-customer-edit {
+    border: 1px solid var(--storeengine-border-color);
+    padding: 4px;
+    border-radius: 4px;
+    height: 16px;
+    width: 16px;
+    text-decoration: none;
+    text-align: center;
+    color: var(--storeengine-subtitle-color);
+}

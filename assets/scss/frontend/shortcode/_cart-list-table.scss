@@ -1,0 +1,91 @@
+.storeengine-cart-list-table-shortcode {
+	overflow-x: auto;
+	a {
+		text-decoration: none;
+	}
+	.storeengine-cart-table {
+		margin-top: 0;
+		width: 100%;
+		overflow-x: auto;
+		width: 100%;
+		border-collapse: collapse;
+		min-width: 600px; /* Ensures scrolling on small screens */
+
+		&__body-td{
+			border: none;
+		}
+
+		.storeengine-cart-table__row:first-child {
+			border-top: none;
+		}
+
+	}
+}
+
+.storeengine-cart-item-data {
+	margin: 8px 0;
+	list-style: none;
+	padding: 0;
+}
+
+// StoreEngine Product UI
+.storeengine-cart-product {
+	display: flex;
+	flex-direction: row;
+	gap: 16px;
+	align-items: flex-start;
+	padding-top: 10px;
+
+	&__thumbnail {
+		max-width: 150px;
+		height: auto;
+		img{
+			max-width: 150px;
+		}
+	}
+
+	&__content {
+		display: flex;
+		flex-wrap: wrap;
+		flex-direction: column;
+		gap: 5px;
+		flex: 1 1 auto;
+		text-align: left;
+		max-width: 350px;
+		margin-top: 5px;
+
+		.storeengine-cart-product-title {
+			width: auto;
+			margin: 0;
+			a {
+				font-size: 16px;
+				line-height: 18px;
+				color: var(--storeengine-text-color);
+			}
+		}
+
+		.storeengine-cart-product-price {
+			font-size: 14px;
+			line-height: 18px;
+			color: var(--storeengine-gray-color);
+		}
+
+		// Subscription price details.
+		.storeengine-cart-product-quantity-wrap {
+			display: flex;
+			gap: 10px;
+			align-items: center;
+			.storeengine-remove-cart-item{
+				font-size: 20px;
+				color: var(--storeengine-error-color);
+				text-decoration: none;
+			}
+		}
+	}
+
+	@media only screen and (max-width: 768px) {
+		.storeengine-cart-product__content{
+			max-width: 350px;
+		}
+	}
+}

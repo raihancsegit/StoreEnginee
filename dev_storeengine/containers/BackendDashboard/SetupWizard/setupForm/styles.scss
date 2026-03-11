@@ -1,0 +1,30 @@
+.storeengine-setup-form {
+	width: 100%;
+	display: flex;
+	padding-top: 128px;
+	margin-bottom: 24px;
+
+    &__content {
+        max-width: 600px;
+        width: 100%;
+        margin: 0 auto;
+
+        .storeengine-btn--disabled {
+            background-color: white;
+            color : #515A62;
+        }
+    }
+
+    &.step-index-4 {
+        .storeengine-setup-form__content {
+            max-width: 1200px;
+        }
+    }
+
+    .storeengine-btn {
+        &--skip {
+            padding: 0;
+            border: none;
+        }
+    }
+}

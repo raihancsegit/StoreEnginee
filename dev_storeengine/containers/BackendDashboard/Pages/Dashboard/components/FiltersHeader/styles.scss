@@ -1,0 +1,63 @@
+.storeengine-dashboard-section__filters--filter {
+	&:first-child {
+		.storeengine-react-select__menu {
+			width: 300px !important;
+		}
+	}
+}
+
+.storeengine-dashboard-section__filters {
+	input[type="date"] {
+		padding: 6px 12px 6px 0px;
+		border: none !important;
+		outline: none;
+	}
+
+	.storeengine-icon--filter-alt {
+		font-size: 20px;
+	}
+}
+
+.storeengine-dashboard-section {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	box-sizing: border-box;
+
+
+	&__filters {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px;
+		padding-bottom: 24px;
+		border-bottom: 1px solid var(--storeengine-border-color);
+
+		label {
+			color: var(--storeengine-subtitle-color);
+			font-size: 14px;
+			font-weight: 400;
+			line-height: 140%;
+			padding: 10px 0px 10px 12px;
+			display: flex;
+			align-items: center;
+		}
+
+		.storeengine-analytics-section__filters--select {
+			.storeengine-react-select__control {
+				border: none !important;
+			}
+		}
+
+		&--filter {
+			gap : 4px;
+			border-radius: 4px;
+			background-color: #FFF;
+			box-shadow: 0 1px 3px 0 rgba(16, 24, 40, 0.10), 0 1px 2px 0 rgba(16, 24, 40, 0.06);
+
+			&:last-child {
+				margin-inline-start: auto;
+			}
+		}
+	}
+}

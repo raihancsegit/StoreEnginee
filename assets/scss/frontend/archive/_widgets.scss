@@ -1,0 +1,40 @@
+// Common
+.storeengine-archive-product-widget {
+	margin-bottom: 30px;
+	&__title {
+		margin-top: 0;
+		margin-bottom: 20px;
+	}
+	label {
+		cursor: pointer;
+		display: block;
+		font-size: 14px;
+		font-weight: 500;
+		margin-bottom: 15px;
+		position: relative;
+		text-transform: capitalize;
+		-webkit-user-select: none;
+		-moz-user-select: none;
+		user-select: none;
+		input {
+			margin-right: 10px
+		}
+	}
+	.parent-term {
+		display: flex;
+		align-items: center;
+	}
+}
+// Search Width
+.storeengine-archive-product-widget--search {
+	input.storeengine-archive-product-search {
+		background: #fff;
+		border: 1px solid var(--storeengine-border-color);
+		border-radius: 8px;
+		box-sizing: border-box;
+		font-size: 14px;
+		height: 45px;
+		width: 100%;
+		padding-left: 15px;
+	}
+}

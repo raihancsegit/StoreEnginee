@@ -1,0 +1,33 @@
+.storeengine-display-conditions {
+    margin-top: 20px;
+
+    &__group-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid var(--storeengine-border-color);
+        padding: 12px;
+        border-radius: 4px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+
+        img {
+            width: 50px;
+            border: 1px solid var(--storeengine-border-color);
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .storeengine-icon--trash {
+            font-size: 20px;
+        }
+    }
+}

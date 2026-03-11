@@ -1,0 +1,52 @@
+.storeengine-post-form-group {
+	display: flex;
+    align-items: center;
+    justify-content: space-between;
+    &:not(:last-child) {
+        margin-bottom: 16px;
+    }
+    .storeengine-post-form-info{
+        label {
+            font-weight: 500;
+            display: block;
+            width: 200px;
+        }
+    }
+
+	.storeengine-post-form-control {
+		margin: 0;
+		height: 44px;
+		padding: 0 15px 2px 15px;
+		border-radius: 8px;
+		border: 1px solid var(--storeengine-border-color);
+		color: #111;
+		font-size: 14px;
+		width: 100%;
+		outline: 0;
+		&:hover,
+		&:focus {
+			border-color: var(--storeengine-primary-color);
+		}
+	}
+.storeengine-post-form-body{
+    .storeengine-select--full {
+        width: 300px;
+        .storeengine-react-select {
+            &__control {
+                border: 1px solid var(--storeengine-border-color);
+                border-radius: 5px;
+                box-shadow: none;
+                .storeengine-react-select__input-container {
+                    .storeengine-react-select__input {
+                        box-shadow: none;
+                        height: 100%;
+                        &:focus {
+                            box-shadow: none;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+}

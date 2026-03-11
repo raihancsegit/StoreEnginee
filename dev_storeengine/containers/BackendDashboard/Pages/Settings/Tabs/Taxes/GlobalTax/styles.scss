@@ -1,0 +1,22 @@
+.storeengine-content-section--global-tax {
+    .storeengine-global-tax-radio {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+		margin-inline-start: auto;
+        .storeengine-title-light {
+            margin-left: 8px;
+        }
+    }
+
+    .storeengine-global-tax-checkbox {
+        margin-top: 8px;
+        label {
+            display: flex;
+            gap: 8px;
+            input[type="checkbox"] {
+                margin-top: 5px;
+            }
+        }
+    }
+}

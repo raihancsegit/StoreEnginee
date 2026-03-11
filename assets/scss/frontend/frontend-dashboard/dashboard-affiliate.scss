@@ -1,0 +1,337 @@
+.storeengine-frontend-dashboard {
+	&__content {
+		width: 100%;
+
+		.storeengine-frontend-dashboard-page--edit-address,
+		.storeengine-frontend-dashboard-page--edit-account {
+			.storeengine-form-group {
+				flex-direction: row;
+				gap: 20px;
+			}
+
+			.storeengine-frontend-password {
+				margin-top: 8px;
+			}
+
+			.storeengine-col-12 {
+				.storeengine-address-header {
+					margin-bottom: 16px;
+				}
+			}
+
+			.storeengine-frontend-address,
+			.storeengine-frontend-account,
+			.storeengine-frontend-password {
+				width: 100%;
+				border: 1px solid var(--storeengine-border-color);
+				padding: 16px;
+				background-color: #ffffff;
+			}
+		}
+
+		.storeengine-edit-address-form {
+			.storeengine-row {
+				row-gap: 24px;
+			}
+		}
+	}
+
+	.storeengine-edit-address {
+		margin-top: 10px;
+	}
+
+	.storeengine-edit-address,
+	.storeengine-edit-account {
+
+		.storeengine-frontend-heading {
+			font-size: 20px;
+			margin: 0;
+			border-bottom: 1px solid var(--storeengine-border-color);
+			padding-bottom: 16px;
+		}
+
+		.storeengine-edit-address-form,
+		.storeengine-edit-account-form,
+		.storeengine-change-password-form {
+			.storeengine-form-group {
+				.storeengine-form__inner {
+					display: flex;
+					flex-direction: column;
+					gap: 8px;
+					margin-bottom: 16px;
+
+					input[type="text"], select, input[type="email"], input[type="password"] {
+						border: 1px solid var(--storeengine-border-color);
+						width: 100%;
+						height: 40px;
+						padding: 0 12px;
+						border-radius: 4px;
+						font-family: var(--storeengine-primary-font), serif;
+						font-size: 14px;
+						font-weight: 400;
+						line-height: 19.6px;
+						color: #646C73;
+
+						&:hover, &:focus {
+							border: 1px solid var(--storeengine-primary-color);
+							box-shadow: none;
+							outline: none;
+						}
+
+						::placeholder {
+							font-family: var(--storeengine-primary-font), serif;
+							font-size: 14px;
+							font-weight: 400;
+							color: #646C73;
+						}
+					}
+				}
+
+				.storeengine-form__inner {
+					width: 100%;
+				}
+			}
+		}
+	}
+
+	.storeengine_dashboard-tabs {
+		display: flex;
+		background: #fff;
+		border: 1px solid var(--storeengine-border-color);
+		border-radius: 0 0 4px 4px;
+		margin-bottom: 24px;
+		margin-top: -28px;
+		padding-left: 24px;
+		position: relative;
+
+		a {
+			position: relative;
+			color: #0f0e16;
+			text-decoration: none;
+			padding: 16px;
+			cursor: pointer;
+
+			&:after {
+				content: '';
+				position: absolute;
+				left: 0;
+				bottom: -1px;
+				width: 0;
+				height: 1px;
+				background: var(--storeengine-primary-color);
+				transition: width 0.3s ease;
+			}
+
+			&:hover {
+				color: var(--storeengine-primary-color);
+				outline: none;
+			}
+
+			&:hover::after {
+				width: 100%;
+			}
+		}
+
+		.storeengine_dashboard-tabs__selected {
+			color: var(--storeengine-primary-color);
+			cursor: default;
+
+			&:after {
+				content: '';
+				position: absolute;
+				left: 0;
+				bottom: -1px;
+				width: 100%;
+				height: 1px;
+				background: var(--storeengine-primary-color);
+			}
+		}
+	}
+}
+
+
+.storeengine-dashboard-withdrawal-info-wrapper {
+	background: #fff;
+	border: 1px solid var(--storeengine-border-color);
+	border-radius: 4px;
+	box-shadow: 0 .5px 2px 0 rgba(16, 24, 40, .15);
+	margin-bottom: 20px;
+	padding: 16px;
+
+	.storeengine-icon--info-primary {
+		margin-top: 5px;
+	}
+
+	.storeengine-info {
+		margin-top: 8px;
+		font-size: 14px;
+	}
+
+	.storeengine-note {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		background: #f5f5f5;
+		border-radius: 30px;
+		padding: 4px 16px;
+		font-size: 14px;
+
+		.storeengine-icon {
+			margin-right: 6px;
+			margin-top: 8px;
+
+			&::before {
+				font-size: 18px;
+			}
+		}
+
+		a {
+			color: var(--storeengine-primary-color);
+		}
+	}
+}
+
+.storeengine-dashboard-affiliate-referral-url {
+	position: relative;
+	margin-top: 12px;
+
+	& > button {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 2;
+	}
+}
+
+.storeengine-dashboard-settings {
+	&__withdraw {
+		background: #fff;
+		border: 1px solid var(--storeengine-border-color);
+		border-radius: 8px;
+		padding: 40px;
+
+		.storeengine-settings-info-heading {
+			font-size: 18px;
+			font-weight: 700;
+			margin-bottom: 10px;
+		}
+
+		.storeengine-form-block--withdraw-method {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 8px;
+			margin-bottom: 30px;
+
+			.storeengine-withdraw-method {
+				//position: relative;
+				//border-radius: 4px;
+				//padding: 30px 15px;
+				cursor: pointer;
+				width: calc(33% - 15px);
+
+				.storeengine-withdraw-method--label {
+					border: 2px solid #e0e0e0;
+					border-radius: 4px;
+					cursor: pointer;
+					padding: 30px 15px;
+					position: relative;
+					display: flex;
+					flex-direction: column;
+				}
+
+				input[type="radio"] {
+					//position: absolute;
+					//top: 30px;
+					//right: 30px;
+					display: none;
+
+					&:checked + .storeengine-withdraw-method--label {
+						border: 2px solid #2c2c2c;
+					}
+				}
+
+				&--selected {
+					border: 2px solid var(--storeengine-primary-color);
+
+					input[type="radio"] {
+						&:focus {
+							outline: none;
+						}
+					}
+				}
+			}
+		}
+
+		.storeengine-withdraw-method-form {
+			//display: flex;
+			flex-direction: column;
+			gap: 8px;
+			display: none;
+
+			&--active {
+				display: block;
+			}
+
+			input[type="text"], textarea {
+				border: 1px solid var(--storeengine-border-color);
+				border-radius: 4px;
+				color: var(--storeengine-text-color);
+				font-family: var(--storeengine-primary-font), serif;
+				font-size: 14px;
+				font-weight: 500;
+				margin: 0;
+				outline: 0;
+				width: 100%;
+				padding: 12px;
+			}
+
+			textarea {
+				min-height: 100px;
+			}
+
+			.storeengine-form-block {
+				input {
+					margin: 8px 0 24px 0;
+				}
+			}
+		}
+
+		.storeengine-btn--save-settings {
+			color: #fff;
+			background: var(--storeengine-primary-color);
+		}
+	}
+}
+
+.storeengine-oops {
+	&__message {
+		text-align: center;
+		background-color: #ffffff;
+		padding: 20px;
+		border-radius: 8px;
+		margin: 20px 0;
+
+		.storeengine-oops__heading {
+			font-size: 24px;
+			padding-top: 12px;
+			margin: 0;
+		}
+
+		.storeengine-oops__text {
+			font-size: 14px;
+			line-height: 20px;
+			padding-top: 4px;
+			margin: 0 0 40px 0;
+		}
+	}
+}
+
+.kzui-table {
+	&--withdraw {
+		.kzui-table__container .kzui-table__table {
+			padding-top: 0;
+		}
+	}
+}

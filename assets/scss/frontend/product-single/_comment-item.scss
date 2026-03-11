@@ -1,0 +1,38 @@
+#default-comments {
+	.storeengine_replay_text_link{
+		a{
+			font-weight: 400;
+			font-size: 14px;
+			line-height: 140%;
+			color: var(--storeengine-subtitle-color);
+			text-decoration: none;
+		}
+	}
+	.comment-list{
+		padding-left: 0px;
+	}
+	.storeengine-comment-area_comment-list{
+		.storeengine-row{
+			gap: 20px;
+			position: relative;
+		}
+	}
+	.storeengine-comment-contain-img{
+		img{
+			border-radius: 50%;
+		}
+	}
+	.storeengine-comment-content{
+		p{
+			font-weight: 400;
+			font-size: 16px;
+			line-height: 23px;
+			color: var(--storeengine-subtitle-color);
+		}
+	}
+	.storeengine_replay_text_link{
+		position: absolute;
+		right: 0;
+		top: 0;
+	}
+}

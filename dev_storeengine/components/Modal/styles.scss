@@ -1,0 +1,283 @@
+body.ReactModal__Body--open {
+    overflow: hidden;
+}
+
+.storeengine-react-modal {
+    position: relative;
+    background: #fff;
+    border-radius: 6px;
+    outline: none;
+    opacity: 0; // Start hidden for animation
+    
+    * {
+        font-family: var(--storeengine-primary-font);
+    }
+    &--small {
+        width: 600px;
+    }
+    &--medium {
+        width: 1020px;
+    }
+    &--large {
+        width: calc(100vw - 17px);
+        min-height: 100vh;
+    }
+
+    &__head {
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        flex-direction: row;
+        align-items: center;
+        background: #FFFFFF;
+        padding: 24px 0;
+        margin: 0 24px;
+        border-bottom: 1px solid var(--storeengine-border-color);
+        &-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--storeengine-text-color);
+            margin: 0;
+        }
+        p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: auto;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            .storeengine-icon--angle-right {
+                position: relative;
+                right: 0;
+                rotate: none;
+                &::before {
+                    font-size: 12px;
+                    color: var(--storeengine-text-color);
+                }
+            }
+        }
+        .storeengine-react-modal-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            button {
+                padding: 8px;
+                width: 24px;
+                height: 24px;
+                background: #fff;
+                color: #111;
+                border: 1px solid #DEDEDE !important;
+                border-radius: 4px;
+                display: flex;
+                transition: all .3s ease;
+                justify-content: center;
+                align-items: center;
+                font-size: 16px;
+                cursor: pointer;
+                &:hover {
+                    border-color: var(--storeengine-primary-color) !important;
+                    .storeengine-icon {
+                        &--close {
+                            transition: all .3s ease;
+                            &::before {
+                                color: var(--storeengine-primary-color);
+                            }
+                        }
+                    }
+                }
+                .storeengine-icon {
+                    &--close {
+                        &::before {
+                            transition: all .3s ease;
+                            color: #BDBDBD;
+                        }
+                    }
+                }
+            }
+
+            .storeengine-course-submit-btn {
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                .storeengine-custom-select {
+                    &--submit-box {
+                        .storeengine-custom-select {
+                            &--container {
+                                width: 100px;
+                                min-height: 40px;
+                            }
+                            &--single-value {
+                                padding: 0;
+                            }
+                            .storeengine-select-single-label {
+                                margin: 0;
+                                padding: 0 12px;
+                            }
+                        }
+                    }
+                }
+
+                .storeengine-btn {
+                    &--preset-gray {
+                        border: 1px solid var(--storeengine-border-color);
+                    }
+                    &--submit-box {
+                        min-width: 105px;
+                        height: 40px;
+                        padding: 4px 8px;
+                    }
+                }
+            }
+        }
+    }
+
+    &__content {
+        background: #fff;
+        padding: 24px 24px 0 24px;
+        .storeengine-btn-close-modal {
+            position: absolute;
+            right: -12px;
+            top: -12px;
+			--bg-color: #fff;
+            background: #fff;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            &:hover {
+                .storeengine-icon--close {
+                    &::before {
+                        color: var(--storeengine-primary-color);
+                    }
+                }
+            }
+        }
+        &--restrict-heigth {
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+        }
+
+        .storeengine-editor {
+            padding: unset;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 10px;
+            &__title {
+                margin-bottom: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                &-input {
+                    font-weight: 400;
+                    font-size: 14px;
+                    height: 40px;
+                    background: #FFFFFF;
+                    border: 1px solid var(--storeengine-border-color) !important;
+                    border-radius: 4px;
+                    margin: 0;
+                }
+            }
+            &-title {
+                font-weight: 500;
+                font-size: 16px;
+                line-height: 19px;
+                display: flex;
+                align-items: center;
+                letter-spacing: 0.02em;
+                color: #1C1F22;
+            }
+            .mce-tinymce {
+                .mce-toolbar-grp {
+                    border-bottom: unset !important;
+                    background: transparent !important;
+                }
+            }
+            &-tinymce-wrapper {
+                border-radius: 10px;
+                border: 1px solid var(--storeengine-border-color);
+                box-sizing: border-box;
+                overflow: hidden;
+            }
+        }
+
+        .kzui-list-table__table {
+            overflow-x: scroll;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        padding: 24px 0;
+        margin: 0 24px;
+        border-top: 1px solid var(--storeengine-border-color);
+        background: #fff;
+        .storeengine-btn {
+            &--cancel {
+				--bg-color: transparent;
+            }
+        }
+    }
+}
+
+// modal scrollbar hide
+.storeengine-react-modal {
+    &__content {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    &__content::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+// Overlay animations
+.ReactModal__Overlay {
+    opacity: 0;
+    transition: opacity 300ms ease-in-out;
+    
+    &--after-open {
+        opacity: 1;
+    }
+
+    &--before-close {
+        opacity: 0;
+    }
+}
+
+// Target the inner modal content from the parent wrapper classes
+.ReactModal__Content--after-open .storeengine-react-modal {
+    animation: storeengine-modal-fade-in 0.3s ease-out forwards;
+}
+
+.ReactModal__Content--before-close .storeengine-react-modal {
+    animation: storeengine-modal-fade-out 0.3s ease-out forwards;
+}
+
+@keyframes storeengine-modal-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes storeengine-modal-fade-out {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+}
+
+

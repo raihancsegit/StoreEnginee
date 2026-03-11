@@ -1,0 +1,22 @@
+.storeengine-content-section {
+	.storeengine-btn {
+		&--add-address {
+			margin-top: 24px;
+			padding: 4px 0;
+			.storeengine-icon::before {
+				color: var(--storeengine-primary-color);
+			}
+	
+			.storeengine-btn--label {
+				color: var(--storeengine-primary-color);
+			}
+		}
+	}
+}
+
+.storeengine-modal-footer-btn {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	padding-bottom: 20px;
+}

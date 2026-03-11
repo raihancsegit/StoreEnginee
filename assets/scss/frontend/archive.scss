@@ -1,0 +1,83 @@
+
+@forward './archive/product';
+@forward './archive/widgets';
+@forward './archive/Installment';
+
+// Below CSS need to delete after confirm
+.storeengine-products__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 16px 0;
+
+	h1 {
+		margin: 0;
+	}
+}
+.storeengine-products__filter {
+	display: flex;
+	justify-content: flex-end;
+	.storeengine__header-ordering {
+		select {
+			width: 236px;
+			border: 1px solid var(--storeengine-border-color);
+			color: var(--storeengine-text-color);
+			border-radius: 8px;
+			font-size: 18px;
+			font-weight: 400;
+			outline: 0;
+			height: 47px;
+			padding: 0 10px;
+			appearance: none; /* Remove default browser styles */
+			-webkit-appearance: none;
+			-moz-appearance: none;
+			position: relative;
+			background-color: #fff;
+			background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+			background-repeat: no-repeat;
+			background-position: right 10px center;
+			background-size: 26px 26px;
+		}
+	}
+}
+
+.storeengine-pagination {
+	&, .nav-links {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 0.3125rem;
+	}
+
+	.displaying-num {
+		font-size: 0.8em;
+	}
+
+	.page-numbers {
+		display: inline-flex;
+		align-items: center;
+		color: var(--storeengine-primary-color);
+		font-size: 1em;
+		font-weight: 500;
+		text-decoration: none;
+		line-height: 1.4rem;
+		padding: 11px 19px;
+		outline: none;
+
+		i {
+			color: var(--storeengine-subtile-color);
+			display: flex;
+		}
+
+		&.current {
+			background: #F7F7F8;
+			border-radius: 50px;
+			color: var(--storeengine-text-color);
+		}
+
+		&.prev,
+		&.next {
+			//font-size: 1.4em;
+		}
+	}
+}

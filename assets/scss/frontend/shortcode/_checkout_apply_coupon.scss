@@ -1,0 +1,15 @@
+.storeengine-apply-coupon-form-shortcode {
+	.storeengine-ajax-apply-coupon-form {
+		width: 100%;
+		align-items: center;
+		input[type=text] {
+			margin: 0;
+		}
+
+		input[type=submit] {
+			padding: 10px 14px;
+			height: auto; /* Some theme compatibility. */
+			border: 0;
+		}
+	}
+}

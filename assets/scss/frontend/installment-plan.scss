@@ -1,0 +1,25 @@
+.order-installment-remaining {
+	&--installments {
+		font-size: 0.875em;
+		padding: 0 0 0 20px;
+
+		*:not(small) {
+			font-size: 1em !important;
+		}
+
+		th, td {
+			padding: 2px 0 !important;
+		}
+	}
+}
+.col-actions {
+	.order-installment-remaining {
+		&--installments {
+			th, td {
+				font-weight: normal;
+				padding: 2px !important;
+			}
+		}
+	}
+}
+

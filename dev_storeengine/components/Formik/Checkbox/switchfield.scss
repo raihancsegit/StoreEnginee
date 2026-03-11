@@ -1,0 +1,57 @@
+.switch-field-wrapper {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.storeengine-switch {
+    display: flex;
+    justify-content: space-between;
+}
+
+.storeengine-control-switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 24px;
+    input[type="checkbox"] {
+        width: 0;
+        height: 0;
+        opacity: 0;
+    }
+
+    .storeengine-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #eae8fa;
+        transition: 0.4s;
+        border-radius: 12.5px;
+        &:before {
+            content: '';
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            background: #ffffffe8;
+            left: 3px;
+            bottom: 3px;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+    }
+	[disabled]+.storeengine-slider {
+		cursor: not-allowed;
+	}
+}
+
+.storeengine-control-switch input:checked+.storeengine-slider {
+    background-color: var(--storeengine-primary-color);
+}
+
+.storeengine-control-switch input:checked+.storeengine-slider:before {
+    transform: translateX(16px);
+}

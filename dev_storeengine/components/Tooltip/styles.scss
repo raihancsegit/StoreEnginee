@@ -1,0 +1,37 @@
+.storeengine-tooltip {
+    position: relative;
+    display: inline-block;
+	margin-inline-start: 5px;
+
+    &__text {
+        visibility: hidden;
+        word-wrap: break-word;
+        width: 120px;
+        background: #007BFF; /* Suitable color */
+        font-size: 14px;
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 10px;
+        position: absolute;
+        z-index: 9999;
+        bottom: var( --bottom-position, 150%);
+        left: 50%;
+        transform: translateX(-50%);
+
+        &:after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #007BFF transparent transparent transparent; /* Suitable color */
+        }
+    }
+
+    &:hover .storeengine-tooltip__text {
+        visibility: visible;
+    }
+}

@@ -1,0 +1,28 @@
+.kzui-table__body-row {
+	.kzui-table__row-cell {
+		.name-cell {
+			color: var(--storeengine-primary-color);
+			cursor: pointer;
+		}
+		.storeengine-btn--manage-term {
+			padding: 4px 10px;
+			font-size: 12px;
+		}
+	}
+}
+
+.storeengine-react-modal {
+    &--attribute-terms-table {
+		.storeengine-react-modal {
+			&__content {
+				padding: 0;
+            }
+        }
+		.storeengine-btn {
+			&--attribute-add-here {
+				padding: 8px 16px;
+				margin-bottom: 10px;
+			}
+		}
+    }
+}

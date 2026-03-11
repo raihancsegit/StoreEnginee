@@ -1,0 +1,62 @@
+.storeengine-table-license-key {
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+	.storeengine-input {
+		max-width: 113px !important;
+		min-width: 113px !important;
+	}
+	.preview {
+		max-width: 115px;
+		min-width: 115px;
+	}
+}
+.licenses-status-cell {
+	padding: 8px 12px;
+}
+.storeengine-domain-item {
+	.storeengine-text--domain input[type="url"] {
+		padding-right: 50px;
+	}
+
+	.storeengine-btn--remove-domain {
+		position: absolute;
+		right: 30px;
+	}
+}
+
+.storeengine-page-content--license {
+	.kzui-table--licenses {
+		.kzui-table__container {
+			.kzui-table--has-slider {
+				.kzui-table__body {
+					.kzui-table__body-row {
+						.kzui-table__row-cell:nth-child(2) {
+							justify-content: center !important;
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+.kzui-table{
+    &__sub-header-actions-left{
+        .storeengine-flex{
+            gap: 8px;
+            padding: 4px 10px;
+        }
+        .storeengine-customer-table-header-left{
+            font-size: 1.25rem;
+            line-height: 1.75rem;
+        }
+        .storeengine-customer-table-header-left:nth-child(1) {
+            font-weight: 500;
+            color: #FF5000;
+        }
+    }
+		.storeengine-btn--icon-btn {
+			padding: 4px;
+		}
+}
